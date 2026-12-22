@@ -7,18 +7,26 @@
  *   Tier 3 — Long-tail: "hire software developer South Africa"
  */
 
-export const SITE_URL = "https://tebogoyungmercykay.co.za";
+import { totalContributions, journeySpan } from "@/data/journey";
+
+const TOTAL = totalContributions.toLocaleString("en-US");
+const { first: FIRST_YEAR, last: LAST_YEAR, Word: YEARS_WORD } = journeySpan;
+
+export const SITE_URL = "https://www.tebogoyungmercykay.co.za";
+
+/** Bump when the content changes; used for the sitemap and JSON-LD dateModified. */
+export const LAST_UPDATED = "2026-12-22";
 
 export const BRAND = {
-  name: "Selepe Sello",
+  name: "Sello Selepe",
   shortName: "TebogoYungMercykay",
-  title: "Selepe Sello — Software Engineer & Developer",
-  tagline: "Building Secure, Scalable Solutions with Modern Technologies",
+  alternateNames: ["Selepe Sello", "TebogoYungMercykay"],
+  title: "Sello Selepe — Software Developer",
+  tagline: "Full-stack developer by day, learning cybersecurity by night",
   description:
-    "Software Engineer and Computer Science graduate specializing in full-stack development, DevOps, AWS Cloud, and cybersecurity. Explore projects, skills, and experience building high-performance applications that solve real-world challenges.",
+    "Sello Selepe is a full-stack Software Developer in Johannesburg, South Africa: co-founder of SmartKing Agriculture, developer at CrystalForge Technologies, and learning cybersecurity. BSc (Hons) Computer Science, University of Pretoria.",
   logoUrl: `${SITE_URL}/images/teyumek-g.png`,
   faviconUrl: "/images/teyumek-g.png",
-  profileImageUrl: `${SITE_URL}/images/tebogoyungmercykay.png`,
 } as const;
 
 export const SOCIAL = {
@@ -30,66 +38,63 @@ export const SOCIAL = {
   whatsapp: "https://wa.me/27664110178",
 } as const;
 
-export const OG_IMAGE = `${SITE_URL}/images/readme.png`;
+export const OG_IMAGE = `${SITE_URL}/opengraph-image`;
 
 export const CONTACT = {
   email: "sbkskhalo.kq@gmail.com",
   phone: "+27664110178",
   phoneDisplay: "+27 66 411 0178",
   location: {
-    streetAddress: "Hillcrest",
-    locality: "Pretoria",
+    /** Shown on the page; the structured data uses locality and metro. */
+    display: "Midrand, Johannesburg",
+    locality: "Midrand",
+    metro: "Johannesburg",
     region: "Gauteng",
     country: "ZA",
     countryName: "South Africa",
-    postalCode: "0011",
-    latitude: -25.7479,
-    longitude: 28.2293,
+    postalCode: "1685",
+    latitude: -25.9992,
+    longitude: 28.1263,
   },
 } as const;
 
 const KEYWORDS_BROAD = [
-  "software engineer",
   "software developer",
+  "software engineer",
+  "frontend developer",
   "full stack developer",
   "web developer",
-  "backend developer",
-  "frontend developer",
   "developer portfolio",
-  "software engineer portfolio",
-  "computer science graduate",
+  "software developer portfolio",
+  "computer science honours graduate",
   "open source contributor",
-  "DevOps engineer",
 ];
 
 const KEYWORDS_TECH = [
-  "Next.js developer",
+  "Vue developer",
+  "Vuetify developer",
   "TypeScript developer",
+  "PostgreSQL developer",
+  "TanStack",
+  "Next.js developer",
   "React developer",
   "Node.js developer",
   "Python developer",
-  "Java developer",
-  "C++ developer",
-  "PHP developer",
-  "AWS cloud developer",
+  "Django HTMX developer",
   "FastAPI developer",
-  "Docker Kubernetes developer",
-  "serverless architecture",
-  "CI/CD pipelines",
   "REST API development",
   "Tailwind CSS developer",
+  "CI/CD pipelines",
 ];
 
 const KEYWORDS_GEO = [
   "software developer South Africa",
-  "software engineer South Africa",
-  "software engineer Pretoria",
+  "software developer Johannesburg",
+  "software developer Midrand",
+  "frontend developer South Africa",
+  "Vue developer South Africa",
   "full stack developer South Africa",
-  "web developer Pretoria",
-  "hire developer South Africa",
-  "DevOps engineer South Africa",
-  "AWS developer South Africa",
-  "computer science graduate South Africa",
+  "web developer Johannesburg",
   "software developer Gauteng",
 ];
 
@@ -98,129 +103,75 @@ export interface PageSEO {
   description: string;
   ogTitle?: string;
   ogDescription?: string;
-  ogImage?: string;
-  canonicalPath?: string;
+  canonicalPath: string;
   keywords?: string[];
 }
 
 /**
- * Title: primary keyword in first 3 words, ≤60 chars (template appends " | Selepe Sello").
- * Description: 150–160 chars, ≥1 Tier 1 keyword, action-oriented ending.
+ * Title: primary keyword first, ≤60 chars (the template appends " | Sello Selepe").
+ * Description: 150–160 chars.
  */
-export const PAGE_SEO: Record<string, PageSEO> = {
+export const PAGE_SEO = {
   home: {
-    title: "Software Engineer & Full Stack Developer",
+    title: "Software Developer — Vue, TypeScript & PostgreSQL",
     description:
-      "Selepe Sello — Software Engineer specializing in full-stack development, DevOps, and AWS Cloud. Explore 12+ projects built with Next.js, Python, Java, C++, and more.",
-    ogTitle: "Selepe Sello — Software Engineer & Developer",
+      "Sello Selepe, a full-stack Software Developer in Johannesburg: co-founder of SmartKing Agriculture, developer at CrystalForge, learning cybersecurity.",
+    ogTitle: "Sello Selepe — Software Developer",
     ogDescription:
-      "Full-stack Software Engineer building secure, scalable solutions. Explore projects, skills, and professional experience across modern web and cloud technologies.",
+      "Full-stack Software Developer, co-founder of SmartKing Agriculture and developer at CrystalForge Technologies. BSc (Hons) Computer Science, University of Pretoria. #4 most active GitHub contributor in South Africa, 2024.",
+    canonicalPath: "/",
     keywords: [
+      "Sello Selepe",
       "Selepe Sello",
-      "Selepe Sello developer",
-      "Selepe Sello software engineer",
+      "Sello Selepe developer",
       "TebogoYungMercykay",
       "TebogoYungMercykay portfolio",
-      "hire full stack developer South Africa",
-      "software developer portfolio website",
-      "Next.js TypeScript portfolio",
-      "cloud developer AWS South Africa",
-      "cybersecurity developer South Africa",
-      "microservices developer",
-      "serverless developer AWS",
-      "scalable web applications developer",
+      "CrystalForge Technologies developer",
+      "University of Pretoria honours computer science",
+      "TreeTutor binary search tree tutor",
+      "insider threat detection research",
+      "SmartKing Agriculture co-founder",
     ],
-    canonicalPath: "/",
   },
-  about: {
-    title: "About — Education & Professional Experience",
+  journey: {
+    title: `Journey — ${YEARS_WORD} Years of Code, ${FIRST_YEAR}–${LAST_YEAR}`,
     description:
-      "BSc Computer Science graduate with distinction. Professional experience at Map2Tech, Virtu-Tech, and University of Pretoria in software engineering, DevOps, and cloud.",
-    ogTitle: "About Selepe Sello — Education, Experience & Background",
+      `Year by year from ${FIRST_YEAR} to ${LAST_YEAR}: ${TOTAL} GitHub contributions, #4 most active contributor in South Africa for 2024, and the stack behind each role and degree.`,
+    ogTitle: `${YEARS_WORD} years of code, year by year — Sello Selepe`,
     ogDescription:
-      "Computer Science graduate with professional experience in software development, DevOps, and cloud architecture across South Africa.",
+      `${TOTAL} GitHub contributions, #4 most active GitHub contributor in South Africa for 2024, and how the stack moved from C++ and Java to Vue, TypeScript and PostgreSQL.`,
+    canonicalPath: "/journey",
     keywords: [
-      "software engineer education BSc",
-      "BSc Computer Science South Africa",
-      "University of Pretoria developer",
-      "ALX cloud development graduate",
-      "Map2Tech software developer",
-      "Virtu-Tech software developer",
-      "Django HTMX developer",
-      "OpenAI integration developer",
-      "agile software developer experience",
-      "STARS mentorship programme",
-      "Nemisa datathon",
-      "cybersecurity capture the flag",
+      "GitHub contributions South Africa",
+      "committers.top South Africa",
+      "most active GitHub users South Africa",
+      "developer career timeline",
+      "PostgreSQL functions triggers developer",
     ],
-    canonicalPath: "/#about",
   },
-  portfolio: {
-    title: "Portfolio — Projects & Technical Skills",
-    description:
-      "12+ projects: Next.js web apps, AWS serverless architecture, Python compilers, Java testing frameworks, C++ networking, and real-time multiplayer systems with source code.",
-    ogTitle: "Projects & Technical Skills — Selepe Sello",
-    ogDescription:
-      "From compiler construction to cloud-native microservices. 12+ production projects with source code, live demos, and detailed technical breakdowns.",
-    keywords: [
-      "software developer projects GitHub",
-      "Next.js web development projects",
-      "AWS serverless project portfolio",
-      "Python compiler project RecSPL",
-      "FastAPI backend project",
-      "Java concurrent testing framework",
-      "C++ network protocol implementation",
-      "real-time multiplayer Node.js Socket.io",
-      "civic engagement platform Next.js",
-      "SmartKing Agri website developer",
-      "Maximum Notion website developer",
-      "Docker Kubernetes deployment project",
-      "full stack project examples South Africa",
-      "open source developer projects",
-    ],
-    canonicalPath: "/#Portfolio",
-  },
-  contact: {
-    title: "Contact — Hire or Collaborate",
-    description:
-      "Reach out for hiring, collaboration, or project inquiries. Based in Pretoria, South Africa. Available for full-time roles, freelance projects, and consulting.",
-    ogTitle: "Contact Selepe Sello — Software Engineer for Hire",
-    ogDescription:
-      "Available for software development roles, freelance projects, and collaboration. Based in Pretoria, South Africa. Let's build something together.",
-    keywords: [
-      "contact software developer South Africa",
-      "hire developer Pretoria Gauteng",
-      "software engineer for hire South Africa",
-      "freelance developer inquiry South Africa",
-      "collaboration software projects",
-      "consulting developer South Africa",
-      "software developer available for work",
-    ],
-    canonicalPath: "/#contact",
-  },
-};
+} satisfies Record<string, PageSEO>;
 
 /** Merges site-wide keyword pools with page-specific keywords, deduplicated. */
 export function buildKeywords(page: PageSEO): string[] {
-  const set = new Set<string>([
-    ...KEYWORDS_BROAD,
-    ...KEYWORDS_TECH,
-    ...KEYWORDS_GEO,
-    ...(page.keywords ?? []),
-  ]);
-  return Array.from(set);
+  return Array.from(new Set([...KEYWORDS_BROAD, ...KEYWORDS_TECH, ...KEYWORDS_GEO, ...(page.keywords ?? [])]));
 }
 
 export const STRUCTURED_DATA = {
   person: {
-    jobTitle: "Software Engineer",
+    jobTitle: "Software Developer",
     alumniOf: [
       {
         name: "University of Pretoria",
-        degree: "BSc Computer Sciences",
+        degree: "BSc (Hons) Computer Science",
+        startDate: "2026-02",
+        endDate: "2026-11",
+      },
+      {
+        name: "University of Pretoria",
+        degree: "BSc Computer Science",
         startDate: "2022-02",
         endDate: "2025-06",
-        honors: "Graduated with distinction",
+        honors: "Distinction in Software Engineering",
       },
       {
         name: "ALX-T Cloud Development Nanodegree",
@@ -229,260 +180,59 @@ export const STRUCTURED_DATA = {
         endDate: "2022-10",
       },
     ],
-    worksFor: [
-      {
-        name: "Map2Tech",
-        role: "Software Developer",
-        startDate: "2025-10",
-        endDate: "2026-01",
-        description:
-          "Designed and prototyped UI with HTML, TailwindCSS, and JavaScript. Rebuilt with Django and HTMX. Integrated OpenAI and Google AI models with real-time streaming via Server-Sent Events.",
-      },
-      {
-        name: "Virtu-Tech",
-        role: "Software Developer",
-        startDate: "2024-01",
-        endDate: "2025-06",
-        description:
-          "Developed secure, scalable applications using modern frameworks within Agile teams. Implemented CI/CD pipelines, automated testing, and cloud infrastructure management.",
-      },
-      {
-        name: "University of Pretoria",
-        role: "Computer Laboratory Technician",
-        startDate: "2023-02",
-        endDate: "2024-02",
-        description:
-          "Maintained computer lab infrastructure supporting students and faculty. Performed hardware maintenance, software installations, and live casting setups.",
-      },
+    credentials: [
+      { name: "BSc (Hons) Computer Science", category: "degree", issuer: "University of Pretoria" },
+      { name: "BSc Computer Science", category: "degree", issuer: "University of Pretoria" },
+      { name: "AWS Cloud Development Nanodegree", category: "certificate", issuer: "ALX-T / Udacity" },
     ],
     knowsAbout: [
-      "Software Engineering",
       "Full-Stack Development",
-      "DevOps",
-      "AWS Cloud Development",
       "Cybersecurity",
-      "Data Science",
-      "Web Development",
-      "Database Management",
-      "CI/CD Pipelines",
-      "Microservices Architecture",
-      "Serverless Computing",
-      "Docker",
-      "Kubernetes",
-      "Compiler Construction",
-      "Computer Networking",
-      "Concurrent Programming",
-    ],
-    skills: [
-      "JavaScript",
+      "FastAPI",
+      "Frontend Development",
+      "Vue.js",
+      "Vuetify",
       "TypeScript",
-      "Python",
-      "Java",
-      "C++",
-      "PHP",
-      "C#",
+      "PostgreSQL",
+      "PL/pgSQL",
+      "TanStack",
       "Next.js",
       "React",
-      "Node.js",
-      "Express.js",
-      "FastAPI",
       "Django",
-      "Angular",
-      "Ionic",
-      "React Native",
-      "Socket.io",
-      "AWS Lambda",
-      "AWS API Gateway",
-      "AWS DynamoDB",
-      "AWS S3",
-      "AWS EC2",
-      "AWS CloudFormation",
-      "AWS Elastic Beanstalk",
-      "Docker",
-      "Kubernetes",
-      "NGINX",
-      "PostgreSQL",
-      "MySQL",
-      "MongoDB",
-      "Supabase",
-      "GitHub Actions",
-      "Tailwind CSS",
-      "NASM Assembly",
-      "jQuery",
-      "Framer Motion",
+      "HTMX",
+      "REST APIs",
+      "Software Engineering",
+      "Digital Forensics",
+      "Insider Threat Detection",
+      "Educational Software",
+      "CI/CD",
     ],
   },
-
-  projects: [
-    {
-      name: "SmartKing Agri",
-      description:
-        "Custom marketing website for a South African AgriTech startup showcasing IoT-based farm monitoring, built with Next.js, TypeScript, and Tailwind CSS with Framer Motion animations.",
-      url: "https://www.smartkingagri.com",
-      technologies: ["Next.js", "TypeScript", "Tailwind CSS", "Framer Motion"],
-      type: "WebApplication",
-    },
-    {
-      name: "The Republic",
-      description:
-        "Civic engagement platform enabling citizens to report and track government service delivery issues with real-time data visualizations, sentiment analysis, and interactive dashboards.",
-      url: "https://github.com/COS301-SE-2024/The-Republic",
-      technologies: [
-        "Next.js",
-        "TypeScript",
-        "Node.js",
-        "Express.js",
-        "Flask",
-        "Supabase",
-        "Docker",
-        "NGINX",
-      ],
-      type: "WebApplication",
-    },
-    {
-      name: "RecSPL Compiler",
-      description:
-        "Complete compiler for the Recursive Student Programming Language with lexical analysis, parsing, semantic analysis, type checking, and NASM Assembly code generation.",
-      url: "https://github.com/TebogoYungMercykay/RecSPL-Compiler-Construction-In-Python",
-      technologies: ["Python", "NASM Assembly", "PyTest"],
-      type: "SoftwareApplication",
-    },
-    {
-      name: "FastAPI Backend & ML Service",
-      description:
-        "Production-ready RESTful API with JWT authentication, database migrations, Swagger documentation, and containerized deployment with CI/CD pipelines.",
-      url: "https://github.com/TebogoYungMercykay/FastAPI-Backend-ML-Service",
-      technologies: [
-        "FastAPI",
-        "PostgreSQL",
-        "SQLAlchemy",
-        "Docker",
-        "GitHub Actions",
-        "Alembic",
-      ],
-      type: "WebAPI",
-    },
-    {
-      name: "AWS Serverless Task Manager",
-      description:
-        "Full-stack serverless task management application with AWS Lambda, DynamoDB, S3 image attachments, and Auth0 authentication using event-driven architecture.",
-      url: "https://github.com/TebogoYungMercykay/AWS-Serverless-Task-Manager-App",
-      technologies: [
-        "AWS Lambda",
-        "API Gateway",
-        "DynamoDB",
-        "S3",
-        "Auth0",
-        "Serverless Framework",
-      ],
-      type: "WebApplication",
-    },
-    {
-      name: "Udagram Cloud Microservices",
-      description:
-        "Cloud-native image sharing platform using microservices architecture with user authentication, image processing pipelines, auto-scaling, and container orchestration.",
-      url: "https://github.com/TebogoYungMercykay/Udagram-Image-Social-Microservices",
-      technologies: [
-        "Angular",
-        "Ionic",
-        "Node.js",
-        "Express.js",
-        "PostgreSQL",
-        "Docker",
-        "Kubernetes",
-        "NGINX",
-      ],
-      type: "WebApplication",
-    },
-    {
-      name: "Image Filter Microservice",
-      description:
-        "Scalable cloud-based image processing API deployed on AWS Elastic Beanstalk with automated scaling and high availability configuration.",
-      url: "https://github.com/TebogoYungMercykay/Udagram_Image_Filtering_Microservice",
-      technologies: ["Node.js", "Express.js", "AWS Elastic Beanstalk"],
-      type: "WebAPI",
-    },
-    {
-      name: "Concurrent Testing Framework",
-      description:
-        "Custom multi-threaded Java testing framework enabling parallel test execution with configurable modes, demonstrating significant performance improvements via thread pool management.",
-      url: "https://github.com/TebogoYungMercykay/Concurrent-Testing-Framework",
-      technologies: [
-        "Java",
-        "Gradle",
-        "ThreadPool Executor",
-        "Apache Commons Math",
-        "Google Guava",
-      ],
-      type: "SoftwareApplication",
-    },
-    {
-      name: "Relational Database with Self-Organizing Treaps",
-      description:
-        "Custom database indexing system using self-organizing Treaps combining randomized BST properties with adaptive reorganization for optimized query performance.",
-      url: "https://github.com/TebogoYungMercykay/Relational-Database_Using_Self-organizing_Treaps",
-      technologies: ["Java"],
-      type: "SoftwareApplication",
-    },
-    {
-      name: "Computer Networking Protocol Suite",
-      description:
-        "Comprehensive suite of network protocol implementations from scratch including HTTP/1.1, CGI, FTP, SMTP, POP3, LDAP, and Telnet servers with RFC compliance.",
-      url: "https://github.com/TebogoYungMercykay/Computer-Networking-In-CPP",
-      technologies: ["C++", "Socket Programming"],
-      type: "SoftwareApplication",
-    },
-    {
-      name: "Maximum Notion",
-      description:
-        "Complete website transformation for South Africa's leading security services provider, migrated from WordPress to Next.js with enhanced performance and SEO.",
-      url: "https://www.maximumnotion.co.za",
-      technologies: ["Next.js", "TypeScript", "Tailwind CSS"],
-      type: "WebApplication",
-    },
-    {
-      name: "The Brand Race",
-      description:
-        "Real-time multiplayer game where players compete to identify car brand logos with WebSocket communication, live scoreboards, and persistent leaderboards.",
-      url: "https://github.com/TebogoYungMercykay/Brand_Race-Local_NodeJS_Socket_Server",
-      technologies: [
-        "Node.js",
-        "Socket.io",
-        "Express.js",
-        "PHP",
-        "MySQL",
-      ],
-      type: "WebApplication",
-    },
-  ],
-
   faqs: [
     {
-      question: "What technologies does Selepe Sello specialize in?",
+      question: "What technologies does Sello Selepe work with?",
       answer:
-        "Selepe Sello specializes in full-stack development with Next.js, React, TypeScript, Python (FastAPI, Django), Java, C++, and PHP. He also has expertise in AWS Cloud services (Lambda, DynamoDB, S3, EC2), DevOps tools (Docker, Kubernetes, GitHub Actions), and database systems (PostgreSQL, MySQL, MongoDB).",
+        "Sello Selepe is a full-stack developer. As co-founder and sole developer of SmartKing Agriculture, Sello builds its farm platform and public site; at CrystalForge Technologies, the work is Vue, Vuetify and TypeScript on PostgreSQL functions and triggers, with TanStack for newer features. Earlier work used React, Django with HTMX and Node.js. Sello is also learning cybersecurity, building on Honours work in insider-threat detection and digital forensics.",
     },
     {
-      question: "Is Selepe Sello available for hire or freelance work?",
+      question: "Where does Sello Selepe work, and is Sello available for projects?",
       answer:
-        "Yes, Selepe Sello is available for software development roles, freelance projects, and consulting engagements. Based in Pretoria, South Africa, he can work remotely or on-site. Contact him via email or the contact form on this website.",
+        "Sello works full-time as a Software Developer at CrystalForge Technologies and is open to collaboration and selected freelance projects. The contact form on this site goes straight to Sello's inbox.",
     },
     {
-      question:
-        "What is Selepe Sello's educational background?",
+      question: "What is Sello Selepe's educational background?",
       answer:
-        "Selepe Sello graduated with distinction in BSc Computer Sciences from the University of Pretoria. He also completed the ALX-T AWS Cloud Development Nanodegree three weeks ahead of schedule, ranking among the top four participants. He participated in hackathons, authored Capture The Flag cybersecurity challenges, and mentored peers through the STARS Mentorship Programme.",
+        "Sello completed a BSc (Hons) in Computer Science at the University of Pretoria in November 2026, with research on insider threat detection and modules in digital forensics, software engineering and educational software. Sello also holds a BSc in Computer Science from the same university, with a distinction in Software Engineering, and completed the ALX-T AWS Cloud Development Nanodegree.",
     },
     {
-      question:
-        "What kind of projects has Selepe Sello built?",
+      question: "What has Sello Selepe built?",
       answer:
-        "Selepe Sello has built 12+ projects including: production websites (SmartKing Agri, Maximum Notion), civic engagement platforms (The Republic), AWS serverless applications, Python compilers, Java testing frameworks, C++ network protocol implementations, and real-time multiplayer games. All projects are available on GitHub with documentation.",
+        "Highlights include TreeTutor (an educational app that teaches binary search trees), The Republic (a civic engagement platform), insider threat detection research, SmartKing Agriculture (a farm decision-support startup Sello co-founded and is the sole developer of), a compiler written from scratch, network protocol implementations in C++ and a FastAPI backend service.",
     },
     {
-      question: "Where is Selepe Sello based?",
+      question: "Where is Sello Selepe based?",
       answer:
-        "Selepe Sello is based in Pretoria, Gauteng, South Africa. He is available for both remote and on-site work across South Africa and internationally.",
+        "Sello is based in Midrand, Johannesburg, in Gauteng, South Africa, and works remotely or on-site.",
     },
   ],
 } as const;

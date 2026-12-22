@@ -1,202 +1,133 @@
-"use client";
+import { Role } from "@/types";
+import { SITE_URL, BRAND, SOCIAL, CONTACT, OG_IMAGE, STRUCTURED_DATA, LAST_UPDATED } from "@/lib/seo";
+import { experience, projects } from "@/data";
 
-import {
-  SITE_URL,
-  BRAND,
-  SOCIAL,
-  CONTACT,
-  OG_IMAGE,
-  STRUCTURED_DATA,
-} from "@/lib/seo";
+/** An Organization node, with its city when the role has one. */
+const org = (role: Role) => ({
+  "@type": "Organization",
+  name: role.company,
+  ...(role.location && {
+    address: { "@type": "PostalAddress", addressLocality: role.location, addressCountry: "ZA" },
+  }),
+});
 
 interface JsonLdProps {
   pageName?: string;
+  /** Path such as "/journey"; omit for the home page. */
   pageUrl?: string;
 }
 
+const PERSON_ID = `${SITE_URL}/#person`;
+const WEBSITE_ID = `${SITE_URL}/#website`;
+
 export default function JsonLd({ pageName, pageUrl }: JsonLdProps) {
-  const resolvedPageName = pageName ?? BRAND.title;
-  const resolvedPageUrl = pageUrl ? `${SITE_URL}${pageUrl}` : SITE_URL;
   const isHomepage = !pageUrl || pageUrl === "/";
+  const resolvedPageUrl = isHomepage ? `${SITE_URL}/` : `${SITE_URL}${pageUrl}`;
+  const resolvedPageName = pageName ?? BRAND.title;
+
+  const paidRoles = experience.filter((role) => role.kind !== "freelance");
+  const currentRole = experience.find((role) => role.current);
 
   const person = {
     "@type": "Person",
-    "@id": `${SITE_URL}/#person`,
+    "@id": PERSON_ID,
     name: BRAND.name,
-    alternateName: BRAND.shortName,
-    url: SITE_URL,
-    image: {
-      "@type": "ImageObject",
-      url: BRAND.profileImageUrl,
-      width: 400,
-      height: 400,
-      caption: `${BRAND.name} — ${STRUCTURED_DATA.person.jobTitle}`,
-    },
+    givenName: "Sello",
+    familyName: "Selepe",
+    alternateName: BRAND.alternateNames,
+    url: `${SITE_URL}/`,
     description: BRAND.description,
     jobTitle: STRUCTURED_DATA.person.jobTitle,
+    ...(currentRole && { worksFor: org(currentRole) }),
     alumniOf: STRUCTURED_DATA.person.alumniOf.map((edu) => ({
       "@type": "EducationalOrganization",
       name: edu.name,
-      description:
-        "honors" in edu
-          ? `${edu.degree} — ${edu.honors}`
-          : edu.degree,
+      description: "honors" in edu ? `${edu.degree}, ${edu.honors}` : edu.degree,
     })),
-    worksFor: {
-      "@type": "Organization",
-      name: STRUCTURED_DATA.person.worksFor[0].name,
-    },
+    hasCredential: STRUCTURED_DATA.person.credentials.map((credential) => ({
+      "@type": "EducationalOccupationalCredential",
+      name: credential.name,
+      credentialCategory: credential.category,
+      recognizedBy: { "@type": "EducationalOrganization", name: credential.issuer },
+    })),
     knowsAbout: STRUCTURED_DATA.person.knowsAbout,
-    hasCredential: [
-      {
-        "@type": "EducationalOccupationalCredential",
-        name: "BSc Computer Sciences",
-        credentialCategory: "degree",
-        recognizedBy: {
-          "@type": "EducationalOrganization",
-          name: "University of Pretoria",
-        },
-      },
-      {
-        "@type": "EducationalOccupationalCredential",
-        name: "AWS Cloud Development Nanodegree",
-        credentialCategory: "certificate",
-        recognizedBy: {
-          "@type": "EducationalOrganization",
-          name: "ALX-T / Udacity",
-        },
-      },
-    ],
     email: `mailto:${CONTACT.email}`,
     telephone: CONTACT.phone,
     address: {
       "@type": "PostalAddress",
-      streetAddress: CONTACT.location.streetAddress,
-      addressLocality: CONTACT.location.locality,
+      addressLocality: `${CONTACT.location.locality}, ${CONTACT.location.metro}`,
       addressRegion: CONTACT.location.region,
       postalCode: CONTACT.location.postalCode,
       addressCountry: CONTACT.location.country,
     },
-    sameAs: [
-      SOCIAL.linkedin,
-      SOCIAL.github,
-      SOCIAL.twitterUrl,
-      SOCIAL.instagram,
-      SOCIAL.whatsapp,
-    ],
-  };
-
-  const profilePage = {
-    "@type": "ProfilePage",
-    "@id": `${SITE_URL}/#profilepage`,
-    name: BRAND.title,
-    url: SITE_URL,
-    mainEntity: { "@id": `${SITE_URL}/#person` },
-    description: BRAND.description,
-    dateCreated: "2023-07-28",
-    dateModified: new Date().toISOString().split("T")[0],
-    image: OG_IMAGE,
-    inLanguage: "en",
+    sameAs: [SOCIAL.linkedin, SOCIAL.github, SOCIAL.twitterUrl, SOCIAL.instagram],
   };
 
   const webSite = {
     "@type": "WebSite",
-    "@id": `${SITE_URL}/#website`,
+    "@id": WEBSITE_ID,
     name: BRAND.name,
     alternateName: BRAND.shortName,
-    url: SITE_URL,
-    publisher: { "@id": `${SITE_URL}/#person` },
-    potentialAction: {
-      "@type": "SearchAction",
-      target: {
-        "@type": "EntryPoint",
-        urlTemplate: `${SITE_URL}/?q={search_term_string}`,
-      },
-      "query-input": "required name=search_term_string",
-    },
+    url: `${SITE_URL}/`,
+    publisher: { "@id": PERSON_ID },
+    inLanguage: "en",
   };
 
-  const webPage: Record<string, unknown> = {
-    "@type": "WebPage",
+  const webPage = {
+    "@type": isHomepage ? "ProfilePage" : "WebPage",
     "@id": `${resolvedPageUrl}#webpage`,
     name: resolvedPageName,
     url: resolvedPageUrl,
-    isPartOf: { "@id": `${SITE_URL}/#website` },
-    about: { "@id": `${SITE_URL}/#person` },
+    isPartOf: { "@id": WEBSITE_ID },
+    about: { "@id": PERSON_ID },
+    ...(isHomepage && { mainEntity: { "@id": PERSON_ID }, dateCreated: "2023-07-28" }),
+    dateModified: LAST_UPDATED,
+    image: OG_IMAGE,
     breadcrumb: { "@id": `${resolvedPageUrl}#breadcrumb` },
     inLanguage: "en",
-    ...(isHomepage && {
-      mainEntity: { "@id": `${SITE_URL}/#person` },
-    }),
   };
-
-  const breadcrumbItems: Record<string, unknown>[] = [
-    {
-      "@type": "ListItem",
-      position: 1,
-      name: "Home",
-      item: SITE_URL,
-    },
-  ];
-  if (!isHomepage) {
-    breadcrumbItems.push({
-      "@type": "ListItem",
-      position: 2,
-      name: resolvedPageName,
-      item: resolvedPageUrl,
-    });
-  }
 
   const breadcrumbList = {
     "@type": "BreadcrumbList",
     "@id": `${resolvedPageUrl}#breadcrumb`,
-    itemListElement: breadcrumbItems,
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Home", item: `${SITE_URL}/` },
+      ...(isHomepage ? [] : [{ "@type": "ListItem", position: 2, name: resolvedPageName, item: resolvedPageUrl }]),
+    ],
   };
 
-  const occupations = STRUCTURED_DATA.person.worksFor.map((job) => ({
-    "@type": "Role",
-    roleName: job.role,
-    startDate: job.startDate,
-    endDate: job.endDate,
-    description: job.description,
-    worksFor: {
-      "@type": "Organization",
-      name: job.name,
-    },
+  const roles = paidRoles.map((role) => ({
+    "@type": "OrganizationRole",
+    roleName: role.title,
+    startDate: role.start,
+    ...(role.end && { endDate: role.end }),
+    description: role.bullets.join(" "),
+    member: { "@id": PERSON_ID },
+    memberOf: org(role),
   }));
 
   const projectList = {
     "@type": "ItemList",
     "@id": `${SITE_URL}/#projects`,
-    name: "Software Engineering Projects by Selepe Sello",
-    description:
-      "12+ open-source and production projects spanning web applications, cloud architecture, compilers, and networking.",
-    numberOfItems: STRUCTURED_DATA.projects.length,
-    itemListElement: STRUCTURED_DATA.projects.map((project, index) => ({
+    name: `Selected work by ${BRAND.name}`,
+    numberOfItems: projects.length,
+    itemListElement: projects.map((project, index) => ({
       "@type": "ListItem",
       position: index + 1,
       item: {
-        "@type": project.type || "SoftwareApplication",
-        name: project.name,
+        "@type": project.schemaType,
+        name: project.title,
         description: project.description,
-        url: project.url,
-        author: { "@id": `${SITE_URL}/#person` },
-        applicationCategory: "DeveloperApplication",
-        operatingSystem: "Cross-platform",
-        ...(project.technologies.length > 0 && {
-          keywords: project.technologies.join(", "),
-        }),
-        offers: {
-          "@type": "Offer",
-          price: "0",
-          priceCurrency: "USD",
-          availability: "https://schema.org/InStock",
-        },
+        url: project.liveLink ?? project.githubLink,
+        ...(project.githubLink && { codeRepository: project.githubLink }),
+        author: { "@id": PERSON_ID },
+        dateCreated: String(project.year),
+        keywords: project.tags.join(", "),
       },
     })),
   };
 
-  // Only include FAQPage on homepage to prevent duplicate schema signals
+  // Only on the home page, so the FAQ is not duplicated across pages.
   const faqPage = isHomepage
     ? {
         "@type": "FAQPage",
@@ -204,37 +135,28 @@ export default function JsonLd({ pageName, pageUrl }: JsonLdProps) {
         mainEntity: STRUCTURED_DATA.faqs.map((faq) => ({
           "@type": "Question",
           name: faq.question,
-          acceptedAnswer: {
-            "@type": "Answer",
-            text: faq.answer,
-          },
+          acceptedAnswer: { "@type": "Answer", text: faq.answer },
         })),
       }
     : null;
 
-  const graphItems: Record<string, unknown>[] = [
-    person,
-    profilePage,
-    webSite,
-    webPage,
-    breadcrumbList,
-    ...occupations,
-    projectList,
-  ];
-
-  if (faqPage) {
-    graphItems.push(faqPage);
-  }
-
   const graph = {
     "@context": "https://schema.org",
-    "@graph": graphItems,
+    "@graph": [
+      person,
+      webSite,
+      webPage,
+      breadcrumbList,
+      ...(isHomepage ? [...roles, projectList] : []),
+      ...(faqPage ? [faqPage] : []),
+    ],
   };
 
   return (
     <script
       type="application/ld+json"
-      dangerouslySetInnerHTML={{ __html: JSON.stringify(graph) }}
+      // JSON.stringify output with "<" escaped cannot break out of the script tag.
+      dangerouslySetInnerHTML={{ __html: JSON.stringify(graph).replace(/</g, "\\u003c") }}
     />
   );
 }

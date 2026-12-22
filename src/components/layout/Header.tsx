@@ -1,100 +1,112 @@
 "use client";
 
-import { useEffect, useState, useCallback } from "react";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { useEffect, useState } from "react";
 import ThemeToggle from "@/components/ui/ThemeToggle";
 
-const navItems = [
-  { href: "#home", label: "Home" },
-  { href: "#about", label: "About" },
-  { href: "#Portfolio", label: "Portfolio" },
-  { href: "#contact", label: "Contact" },
+const NAV = [
+  { id: "about", href: "/#about", label: "About" },
+  { id: "experience", href: "/#experience", label: "Experience" },
+  { id: "projects", href: "/#projects", label: "Projects" },
+  { id: "journey", href: "/journey", label: "Journey" },
+  { id: "contact", href: "/#contact", label: "Contact" },
 ];
 
+const HOME_SECTIONS = ["about", "experience", "projects", "contact"];
+
 export default function Header() {
-  const [isMenuOpen, setIsMenuOpen] = useState(false);
-  const [isSticky, setIsSticky] = useState(false);
-  const [activeSection, setActiveSection] = useState("home");
-
-  const handleScroll = useCallback(() => {
-    setIsSticky(window.scrollY > 100);
-    setIsMenuOpen(false);
-
-    const sections = document.querySelectorAll("section");
-    sections.forEach((sec) => {
-      const top = window.scrollY;
-      const offset = sec.offsetTop - 100;
-      const height = sec.offsetHeight;
-      const id = sec.getAttribute("id");
-
-      if (top >= offset && top < offset + height && id) {
-        setActiveSection(id);
-        sec.classList.add("show-animate");
-      } else {
-        sec.classList.remove("show-animate");
-      }
-    });
-
-    // Footer animation
-    const footer = document.querySelector("footer");
-    if (footer) {
-      footer.classList.toggle(
-        "show-animate",
-        window.innerHeight + window.scrollY >= document.documentElement.scrollHeight
-      );
-    }
-
-    // Update document title
-    const active = activeSection === "home" ? "Home" : activeSection;
-    document.title =
-      active === "home" || active === "Home"
-        ? "Hi there, Hero."
-        : `${active.charAt(0).toUpperCase() + active.slice(1)} Section`;
-  }, [activeSection]);
+  const pathname = usePathname();
+  const onJourney = pathname?.startsWith("/journey");
+  const [open, setOpen] = useState(false);
+  const [stuck, setStuck] = useState(false);
+  const [activeId, setActiveId] = useState<string | null>(null);
 
   useEffect(() => {
-    window.addEventListener("scroll", handleScroll);
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, [handleScroll]);
+    const onScroll = () => setStuck(window.scrollY > 8);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  // Reset per-route state when the route changes (during render, not in an effect).
+  const [lastPath, setLastPath] = useState(pathname);
+  if (pathname !== lastPath) {
+    setLastPath(pathname);
+    setOpen(false);
+    setActiveId(null);
+  }
+
+  // Close the menu on Escape.
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (event: KeyboardEvent) => event.key === "Escape" && setOpen(false);
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [open]);
+
+  // On the home page, follow the section in the middle band of the viewport.
+  useEffect(() => {
+    if (onJourney) return;
+    const sections = ["home", ...HOME_SECTIONS]
+      .map((id) => document.getElementById(id))
+      .filter((el): el is HTMLElement => !!el);
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            const id = entry.target.id;
+            setActiveId(HOME_SECTIONS.includes(id) ? id : null);
+          }
+        });
+      },
+      { rootMargin: "-40% 0px -55% 0px" }
+    );
+    sections.forEach((section) => observer.observe(section));
+    return () => observer.disconnect();
+  }, [onJourney]);
+
+  const active = onJourney ? "journey" : activeId;
+  const current = (id: string) =>
+    active === id ? (id === "journey" ? ("page" as const) : ("location" as const)) : undefined;
+
+  const links = NAV.map((item) => (
+    <Link key={item.id} href={item.href} aria-current={current(item.id)} onClick={() => setOpen(false)}>
+      {item.label}
+    </Link>
+  ));
 
   return (
-    <header
-      className={`fixed top-0 left-0 w-full py-8 px-[9%] bg-transparent flex justify-between items-center z-[100] transition-all duration-300 ${
-        isSticky ? "!bg-theme-bg opacity-[0.96]" : ""
-      }`}
-    >
-      <a href="#" className="relative text-[2.5rem] text-theme-text font-semibold">
-        {"<TebogoYungMercykay/>"}
-      </a>
+    <header className={`site-header${stuck || open ? " is-stuck" : ""}`}>
+      <div className="container site-header-inner">
+        <Link href="/" className="brand" aria-label="Sello Selepe, home">
+          <span>&lt;</span>TebogoYungMercykay<span>/&gt;</span>
+        </Link>
 
-      <div
-        className={`mobile-menu-icon bx ${isMenuOpen ? "bx-x" : "bx-menu"} relative text-[3.6rem] text-theme-text cursor-pointer`}
-        onClick={() => setIsMenuOpen(!isMenuOpen)}
-      />
+        <nav className="nav-links" aria-label="Main">
+          {links}
+        </nav>
 
-      <nav
-        className={`navbar relative md:flex md:items-center max-md:absolute max-md:top-full max-md:w-full max-md:p-4 max-md:shadow-md max-md:z-[1] max-md:transition-all max-md:duration-250 ${
-          isMenuOpen
-            ? "max-md:left-0 max-md:bg-theme-bg-second"
-            : "max-md:left-[-100%]"
-        }`}
-      >
-        {navItems.map(({ href, label }) => (
-          <a
-            key={href}
-            href={href}
-            className={`text-[1.7rem] font-medium ml-14 transition-colors duration-300 max-md:block max-md:text-[2rem] max-md:my-12 max-md:ml-0 ${
-              activeSection === href.slice(1) ? "!text-theme-main" : "text-theme-text"
-            } hover:text-theme-main`}
-            onClick={() => setIsMenuOpen(false)}
-          >
-            {label}
-          </a>
-        ))}
-        <a className="ml-14 max-md:block max-md:my-12 max-md:ml-0">
+        <div className="flex items-center gap-2">
           <ThemeToggle />
-        </a>
-        <span className="active-nav" />
-      </nav>
+          <button
+            type="button"
+            className="icon-btn menu-btn"
+            aria-expanded={open}
+            aria-controls="mobile-menu"
+            aria-label={open ? "Close menu" : "Open menu"}
+            onClick={() => setOpen((value) => !value)}
+          >
+            <i className={`bx ${open ? "bx-x" : "bx-menu"}`} aria-hidden="true" />
+          </button>
+        </div>
+      </div>
+
+      {open && (
+        <nav id="mobile-menu" className="mobile-sheet" aria-label="Main">
+          {links}
+        </nav>
+      )}
     </header>
   );
 }
