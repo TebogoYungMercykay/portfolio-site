@@ -222,7 +222,7 @@ export const STRUCTURED_DATA = {
     {
       question: "What is Sello Selepe's educational background?",
       answer:
-        "Sello completed a BSc (Hons) in Computer Science at the University of Pretoria in November 2026, with research on insider threat detection and modules in digital forensics, software engineering and educational software. Sello also holds a BSc in Computer Science from the same university, with a distinction in Software Engineering, and completed the ALX-T AWS Cloud Development Nanodegree.",
+        "Sello completed a BSc (Hons) in Computer Science at the University of Pretoria in November 2026, focused on cybersecurity: research on insider threat detection, information security and digital forensics, alongside software engineering, data mining and educational software. Sello also holds a BSc in Computer Science from the same university (2022 to June 2025), with a distinction in Software Engineering, and completed the ALX-T AWS Cloud Development Nanodegree.",
     },
     {
       question: "What has Sello Selepe built?",

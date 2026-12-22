@@ -7,7 +7,7 @@ Welcome to my personal portfolio website repository. This project showcases my s
 **Live:** [www.tebogoyungmercykay.co.za](https://www.tebogoyungmercykay.co.za) · **Latest release:** [v6.0.0](https://github.com/TebogoYungMercykay/portfolio-site/releases/tag/v6.0.0)
 
 <p>
-  <img src=".github/assets/v6-home-dark.jpg" alt="Home page in the dark theme: the hero beside a line drawing of a hooded figure with glowing blue eyes" width="49%" />
+  <img src=".github/assets/v6-home-dark.jpg" alt="Home page in the dark theme" width="49%" />
   <img src=".github/assets/v6-home-light.jpg" alt="Home page in the light theme" width="49%" />
 </p>
 <p>
@@ -22,7 +22,7 @@ Two pages:
 - **`/`**: hero, about and Honours (with each module and its term), experience timeline, selected projects with pictures, a journey teaser and the contact form.
 - **`/journey`**: the career and tech stack year by year (2022 to 2026), with yearly and monthly GitHub contribution charts, committers.top rankings linked to their archived snapshots, and a technology-by-year matrix.
 
-The look is quiet and a little cyber: a near-black ground, a cold steel-blue accent, one warm accent used sparingly, terminal-style details (HUD corner brackets, a `~/contact $` prompt, mono labels) and original hero art drawn as inline SVG: a hooded figure in a plain mask, in thin pencil-like lines, whose eyes glow blue, with the "Hi there, Hero..." greeting from the previous site. Clean section heads (eyebrow, mono tag, display heading, lede) follow the style of [TreeTutor](https://tebogoyungmercykay.github.io/cos750_final_exam/).
+The look is quiet and a little cyber: a near-black ground, a cold steel-blue accent, one warm accent used sparingly, terminal-style details (HUD corner brackets, a `~/contact $` prompt, mono labels) and original hero art drawn as inline SVG: a night-watch owl in thin pencil-like lines inside a HUD frame, its eyes glowing blue as a scan line passes over, with the "Hi there, Hero..." greeting from the previous site. Clean section heads (eyebrow, mono tag, display heading, lede) follow the style of [TreeTutor](https://tebogoyungmercykay.github.io/cos750_final_exam/).
 
 ## Tech Stack
 

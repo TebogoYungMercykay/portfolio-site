@@ -99,6 +99,8 @@ export interface ProjectImage {
   fit: "cover" | "contain";
   /** Frame colour behind a contained logo. */
   backdrop?: string;
+  /** Space around a contained image (CSS length); defaults to 7%. Use "0" when the image has its own margins. */
+  inset?: string;
 }
 
 export type ContactIntent = "general" | "cv" | "project" | "role";

@@ -36,6 +36,11 @@ export default function About() {
                 {hons.institution} <span aria-hidden="true">·</span> {hons.dateLabel}
               </p>
               <p className="degree-status">{hons.status}</p>
+              {hons.focus && (
+                <p className="degree-focus">
+                  <span className="degree-focus-label">Focus</span> {hons.focus.join(" · ")}
+                </p>
+              )}
               <p className="degree-text">{hons.summary}</p>
             </Reveal>
 
