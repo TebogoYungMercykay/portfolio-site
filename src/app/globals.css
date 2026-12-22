@@ -948,6 +948,7 @@ section[id],
 .ha .eye { fill: var(--art-eye); opacity: 0.75; }
 .ha .halo { fill: var(--art-eye); opacity: 0.4; }
 .ha .dot { fill: var(--accent); }
+.ha .acc { fill: var(--accent); }
 .ha .tx { font-family: var(--font-mono), ui-monospace, monospace; fill: var(--ink-3); letter-spacing: 0.04em; }
 .ha .tx.ink { fill: var(--ink-2); }
 .ha .tx.acc { fill: var(--accent); }
