@@ -275,7 +275,9 @@ section[id],
   max-width: 880px;
 }
 
-/* Projects' one-line intro: let it run the full width on larger screens. */
+/* One-line intros for Experience and Projects: let them run the full width on larger screens. */
+#experience .section-head,
+#experience .section-head .lede,
 #projects .section-head,
 #projects .section-head .lede {
   max-width: none;
@@ -1244,22 +1246,6 @@ a.stat:hover {
 .degree-meta {
   font: 500 1rem/1.5 var(--font-mono), ui-monospace, monospace;
   color: var(--ink-3);
-}
-
-.degree-status {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  font-size: 1rem;
-  font-weight: 600;
-  color: var(--accent);
-}
-
-.degree-status::before {
-  content: "";
-  width: 18px;
-  height: 1px;
-  background: currentColor;
 }
 
 .degree-focus {

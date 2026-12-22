@@ -1,7 +1,7 @@
 import { ImageResponse } from "next/og";
 import { totalContributions } from "@/data/journey";
 
-export const alt = "Sello Selepe — Software Developer";
+export const alt = "Sello Selepe - Software Developer";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 

@@ -34,7 +34,7 @@ export default function MonthlyChart() {
         height={340}
         barWidth={28}
         spans={[
-          { label: "Honours · Feb–Nov", from: 1, to: 10 },
+          { label: "Honours · Feb-Nov", from: 1, to: 10 },
           { label: `CrystalForge · ${crystalforgeShort} →`, from: cfIndex, to: 11, openEnd: true },
         ]}
       />
