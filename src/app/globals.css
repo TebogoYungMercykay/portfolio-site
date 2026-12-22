@@ -354,21 +354,6 @@ section[id],
   white-space: nowrap;
 }
 
-.signature-ruled {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 14px;
-}
-
-.signature-ruled::before,
-.signature-ruled::after {
-  content: "";
-  width: 24px;
-  height: 1px;
-  background: var(--line-2);
-}
-
 /* ========================================================================== */
 /* Surfaces and controls                                                      */
 /* ========================================================================== */
