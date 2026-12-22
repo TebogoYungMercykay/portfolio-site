@@ -87,14 +87,19 @@ export const honoursModules: HonoursModule[] = [
   },
 ];
 
+/** Every certificate, in full, on LinkedIn. */
+export const CERTIFICATIONS_URL = "https://www.linkedin.com/in/sello-selepe-tebogoyungmercykay/details/certifications/";
+
 export const certifications: Certification[] = [
   { date: "2025-07", name: "Full Stack Development", issuer: "FNB App Academy" },
-  { date: "2024-05", name: "MATLAB for Data Processing & Visualisation · Machine Learning Onramp", issuer: "MathWorks", minor: true },
+  { date: "2024-05", name: "MATLAB for Data Processing & Visualisation", issuer: "MathWorks" },
+  { date: "2024-05", name: "Machine Learning Onramp", issuer: "MathWorks" },
   { date: "2023-11", name: "Nemisa Data Science Datathon", issuer: "Nemisa", note: "Winners" },
-  { date: "2023-11", name: "Learning How to Learn", issuer: "Coursera", minor: true },
-  { date: "2023-10", name: "Web Development Bootcamp", issuer: "Umuzi", minor: true },
+  { date: "2023-11", name: "Learning How to Learn", issuer: "Coursera" },
+  { date: "2023-10", name: "Web Development Bootcamp", issuer: "Umuzi" },
   { date: "2023-09", name: "Monkey & River Hackathon", issuer: "Hackathon", note: "Winners" },
+  { date: "2023", name: "Blue Crane Space Membership", issuer: "University of Pretoria" },
   { date: "2022-10", name: "Heritage Hackathon", issuer: "EPF Tech Hub" },
   { date: "2022-10", name: "Cloud Development Nanodegree (AWS)", issuer: "ALX-T / Udacity", note: "Finished three weeks early, top four" },
-  { date: "2022", name: "STARS Mentorship Programme", issuer: "University of Pretoria", minor: true },
+  { date: "2022", name: "STARS Mentorship Programme", issuer: "University of Pretoria" },
 ];

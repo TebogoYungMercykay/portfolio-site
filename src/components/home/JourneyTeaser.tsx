@@ -1,6 +1,7 @@
 import { journeySpan, yearlyContributions, totalContributions } from "@/data";
 import Reveal from "@/components/ui/Reveal";
 import ButtonLink from "@/components/ui/ButtonLink";
+import StepPath from "@/components/ui/StepPath";
 
 export default function JourneyTeaser() {
   const max = Math.max(...yearlyContributions.map((y) => y.count));
@@ -11,9 +12,7 @@ export default function JourneyTeaser() {
       <div className="container">
         <Reveal className="card teaser">
           <div className="grid gap-4 relative">
-            <p className="eyebrow">
-              <span className="index">04</span>Journey
-            </p>
+            <StepPath index="04" name="Journey" />
             <h2 id="teaser-title" className="display-2">
               {journeySpan.Word} years, {totalContributions.toLocaleString("en-US")} contributions, and a stack that kept growing.
             </h2>
