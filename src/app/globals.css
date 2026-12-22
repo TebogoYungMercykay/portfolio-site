@@ -307,28 +307,18 @@ section[id],
   filter: drop-shadow(0 0 4px var(--accent));
 }
 
-/* Numbered steps read as a folder path from root: /home/01-about. */
+/* Numbered steps read as a shell prompt, styled like the lab pages' titles: ~/home$ cd 02/experience. */
 .eyebrow-path {
   font-family: var(--font-mono), ui-monospace, monospace;
   font-weight: 500;
-  letter-spacing: 0.02em;
+  letter-spacing: 0.06em;
   text-transform: none;
+  color: var(--ink);
 }
 
-.eyebrow-path .index {
-  margin-right: 0;
-}
-
-.eyebrow-path .index::after {
-  display: none;
-}
-
-.eyebrow-path .path-root {
-  color: var(--ink-3);
-}
-
-.eyebrow-path .path-name {
-  color: var(--ink-2);
+.eyebrow-path .path-prompt,
+.eyebrow-path .path-step {
+  color: var(--accent);
 }
 
 
