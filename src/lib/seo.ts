@@ -217,7 +217,7 @@ export const STRUCTURED_DATA = {
     {
       question: "Where does Sello Selepe work, and is Sello available for projects?",
       answer:
-        "Sello works full-time as a Software Developer at CrystalForge Technologies and is open to collaboration and selected freelance projects. The contact form on this site goes straight to Sello's inbox.",
+        "Sello works full-time at CrystalForge Technologies and is open to collaboration and selected freelance projects. The contact form on this site goes straight to Sello's inbox.",
     },
     {
       question: "What is Sello Selepe's educational background?",

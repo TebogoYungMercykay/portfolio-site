@@ -15,7 +15,7 @@ export const hero = {
   greeting: "Hi there, Hero...",
   role: profile.role,
   /** By day, by night: the developer and the security learner. */
-  lede: `I build secure, scalable web applications end to end at ${profile.company}. After dark, I'm learning cybersecurity.`,
+  lede: "I build secure, scalable web applications end to end. After dark, I'm learning cybersecurity.",
 };
 
 export const homeStats: Stat[] = [
