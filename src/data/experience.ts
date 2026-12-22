@@ -36,7 +36,7 @@ export const experience: Role[] = [
     title: "Software Developer",
     start: CRYSTALFORGE_START,
     end: null,
-    dateLabel: `${monthLabel(CRYSTALFORGE_START)} – Present`,
+    dateLabel: `${monthLabel(CRYSTALFORGE_START)} - Present`,
     current: true,
     kind: "role",
     summary: `Joined in ${monthLong(CRYSTALFORGE_START)} 2026 as a Junior Frontend Developer.`,
@@ -55,7 +55,7 @@ export const experience: Role[] = [
     title: "Co-founder & CTO",
     start: "2025",
     end: null,
-    dateLabel: "2025 – Present",
+    dateLabel: "2025 - Present",
     current: true,
     kind: "role",
     summary:
@@ -75,7 +75,7 @@ export const experience: Role[] = [
     title: "Software Developer",
     start: "2025-10",
     end: "2026-01",
-    dateLabel: "Oct 2025 – Jan 2026",
+    dateLabel: "Oct 2025 - Jan 2026",
     kind: "role",
     bullets: [
       "Designed and prototyped a new interface from scratch in HTML, Tailwind CSS and JavaScript, then rebuilt it in Django templates with HTMX.",
@@ -92,7 +92,7 @@ export const experience: Role[] = [
     title: "Software Developer",
     start: "2024-01",
     end: "2025-06",
-    dateLabel: "Jan 2024 – Jun 2025",
+    dateLabel: "Jan 2024 - Jun 2025",
     kind: "role",
     bullets: [
       "Built web applications and APIs with Next.js and Tailwind on the frontend and FastAPI and Node.js behind them, in an Agile team.",
@@ -109,7 +109,7 @@ export const experience: Role[] = [
     location: "Hatfield, Pretoria",
     start: "2024-08",
     end: "2024-10",
-    dateLabel: "Aug 2024 – Oct 2024",
+    dateLabel: "Aug 2024 - Oct 2024",
     kind: "support",
     bullets: [
       "Tutored Grade 12 IT: SQL and object-oriented Java, plus guidance on the Practical Assessment Task.",
@@ -123,7 +123,7 @@ export const experience: Role[] = [
     location: "Mamelodi, Pretoria",
     start: "2023-02",
     end: "2024-02",
-    dateLabel: "Feb 2023 – Feb 2024",
+    dateLabel: "Feb 2023 - Feb 2024",
     kind: "support",
     bullets: [
       "Kept the computer labs running for students and staff while studying: hardware maintenance, software installs, troubleshooting, and live-casting setups for lectures and events.",

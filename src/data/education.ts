@@ -8,8 +8,7 @@ export const education: EducationEntry[] = [
     id: "hons",
     qualification: "BSc (Hons) Computer Science",
     institution: "University of Pretoria",
-    dateLabel: "Feb 2026 – Nov 2026",
-    status: "Completed",
+    dateLabel: "Feb 2026 - Nov 2026",
     focus: ["Cybersecurity", "Digital Forensics"],
     summary:
       "Focused on cybersecurity: research on insider-threat detection, two information security modules and digital forensics, with software engineering, data mining and educational software alongside.",
@@ -18,7 +17,7 @@ export const education: EducationEntry[] = [
     id: "bsc",
     qualification: "BSc Computer Science",
     institution: "University of Pretoria",
-    dateLabel: "Feb 2022 – Jun 2025",
+    dateLabel: "Feb 2022 - Jun 2025",
     summary:
       "Distinction in Software Engineering. Final-year capstone: The Republic, a civic engagement platform built in a team for COS301.",
   },
