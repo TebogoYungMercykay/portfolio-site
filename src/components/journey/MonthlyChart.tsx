@@ -57,7 +57,7 @@ export default function MonthlyChart() {
           </tbody>
         </table>
       </details>
-      <p className="fine mt-3">March was the busiest month. Contributions are counted to 22 December.</p>
+      <p className="fine mt-3">March was the busiest month.</p>
     </div>
   );
 }

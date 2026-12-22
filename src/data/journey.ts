@@ -1,7 +1,7 @@
 import { JourneyYear, RankSnapshot, StackRow } from "@/types";
 import { CRYSTALFORGE_START, monthLong, monthShort } from "./experience";
 
-/** Date the GitHub and committers.top figures were counted. */
+/** Date the GitHub and committers.top figures were last counted (for maintainers; not shown on the site). */
 export const COUNTED_ON = "22 Dec 2026";
 
 const gh = (name: string) => `https://github.com/TebogoYungMercykay/${name}`;

@@ -1,4 +1,4 @@
-import { journeySpan, yearlyContributions, totalContributions, journeyYears, COUNTED_ON } from "@/data";
+import { journeySpan, yearlyContributions, totalContributions, journeyYears } from "@/data";
 import BarChart from "./BarChart";
 
 const fmt = (n: number) => n.toLocaleString("en-US");
@@ -52,13 +52,13 @@ export default function ContributionChart() {
               <td className="num">
                 <strong>{fmt(totalContributions)}</strong>
               </td>
-              <td>to {COUNTED_ON}</td>
+              <td>—</td>
             </tr>
           </tbody>
         </table>
       </details>
       <p className="fine mt-3">
-        Source: GitHub contribution calendar, including private contributions. 2026 is counted to {COUNTED_ON}.
+        Source: GitHub contribution calendar, including private contributions.
       </p>
     </>
   );

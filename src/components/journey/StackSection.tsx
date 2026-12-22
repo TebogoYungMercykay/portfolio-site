@@ -1,4 +1,4 @@
-import { journeySpan, stackRows, stackYears, repoLanguages, OWN_PUBLIC_REPOS, PUBLIC_REPOS, COUNTED_ON } from "@/data";
+import { journeySpan, stackRows, stackYears, repoLanguages, OWN_PUBLIC_REPOS, PUBLIC_REPOS } from "@/data";
 import { StackRow } from "@/types";
 import SectionHead from "@/components/ui/SectionHead";
 import Reveal from "@/components/ui/Reveal";
@@ -64,9 +64,7 @@ export default function StackSection() {
               ))}
             </ul>
             <p className="fine mt-5">
-              {OWN_PUBLIC_REPOS} of my {PUBLIC_REPOS} public repositories are my own; the rest are forks. Counted{" "}
-              {COUNTED_ON}. Private work, which is most of 2026, is not included. &ldquo;Other&rdquo; covers CSS, Shell,
-              PL/pgSQL, COBOL, a Jupyter notebook and my profile README.
+              {OWN_PUBLIC_REPOS} of my {PUBLIC_REPOS} public repositories are my own; the rest are forks. Private work, which is most of 2026, is not included.
             </p>
           </Reveal>
         </div>
