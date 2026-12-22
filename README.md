@@ -95,6 +95,8 @@ src/
 
 ## Getting Started
 
+Requires Node.js 24 (pinned in `package.json` under `engines`, which Vercel also reads).
+
 ```bash
 # Install dependencies
 npm install
