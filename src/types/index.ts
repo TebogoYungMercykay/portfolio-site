@@ -60,6 +60,7 @@ export interface LinkItem {
 export interface HonoursModule {
   code: string;
   name: string;
+  term: string;
   text: string;
   stack: string[];
   links?: LinkItem[];
@@ -85,7 +86,19 @@ export interface Project {
   liveLink?: string;
   githubLink?: string;
   extraLinks?: LinkItem[];
+  image: ProjectImage;
   schemaType: "WebApplication" | "SoftwareApplication" | "WebAPI";
+}
+
+export interface ProjectImage {
+  src: string;
+  alt: string;
+  width: number;
+  height: number;
+  /** cover fills the frame (screenshots, illustrations); contain shows a whole logo on a backdrop. */
+  fit: "cover" | "contain";
+  /** Frame colour behind a contained logo. */
+  backdrop?: string;
 }
 
 export type ContactIntent = "general" | "cv" | "project" | "role";

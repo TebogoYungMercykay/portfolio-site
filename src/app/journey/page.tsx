@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import type { CSSProperties } from "react";
 import { PAGE_SEO, buildKeywords } from "@/lib/seo";
-import { journeyYears, totalContributions, yearlyContributions, PUBLIC_REPOS } from "@/data";
+import { journeySpan, journeyYears, totalContributions, yearlyContributions, PUBLIC_REPOS_LABEL } from "@/data";
 import JsonLd from "@/components/JsonLd";
 import StatStrip from "@/components/ui/StatStrip";
 import SectionHead from "@/components/ui/SectionHead";
@@ -53,9 +53,9 @@ export default function JourneyPage() {
       <main id="main">
         <section className="journey-hero" aria-labelledby="journey-title">
           <div className="container grid gap-6">
-            <p className="eyebrow rise">Journey · 2022 to 2026</p>
+            <p className="eyebrow rise">Journey · {journeySpan.first} to {journeySpan.last}</p>
             <h1 id="journey-title" className="display-1 rise" style={delay(80)}>
-              Five years of code, year by year.
+              {journeySpan.Word} years of code, year by year.
             </h1>
             <p className="lede rise" style={delay(160)}>
               From first-year C++ to a co-founded startup and a full-time developer role, full stack throughout. The
@@ -69,8 +69,8 @@ export default function JourneyPage() {
           stats={[
             { value: totalContributions.toLocaleString("en-US"), label: "total contributions", href: "#contributions" },
             { value: busiest.count.toLocaleString("en-US"), label: `in the busiest year (${busiest.year})`, href: `#y${busiest.year}` },
-            { value: "#4", label: "in South Africa, 2024", href: "#rankings", tone: "warm" },
-            { value: String(PUBLIC_REPOS), label: "public repositories", href: "https://github.com/TebogoYungMercykay" },
+            { value: "#4", label: "most active GitHub contributor in South Africa, 2024", href: "#rankings", tone: "warm" },
+            { value: PUBLIC_REPOS_LABEL, label: "public repositories", href: "https://github.com/TebogoYungMercykay" },
           ]}
         />
 

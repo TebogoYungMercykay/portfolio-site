@@ -1,4 +1,4 @@
-import { yearlyContributions, totalContributions, journeyYears, COUNTED_ON } from "@/data";
+import { journeySpan, yearlyContributions, totalContributions, journeyYears, COUNTED_ON } from "@/data";
 import BarChart from "./BarChart";
 
 const fmt = (n: number) => n.toLocaleString("en-US");
@@ -21,7 +21,7 @@ export default function ContributionChart() {
   return (
     <>
       <BarChart
-        title="GitHub contributions per year, 2022 to 2026"
+        title={`GitHub contributions per year, ${journeySpan.first} to ${journeySpan.last}`}
         desc={yearlyContributions.map((y) => `${y.year}: ${fmt(y.count)}${y.partial ? ` (${y.partial})` : ""}`).join("; ")}
         bars={bars}
         ticks={[0, 2500, 5000, 7500, 10000]}

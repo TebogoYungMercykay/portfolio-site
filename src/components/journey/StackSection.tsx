@@ -1,4 +1,4 @@
-import { stackRows, stackYears, repoLanguages, OWN_PUBLIC_REPOS, PUBLIC_REPOS, COUNTED_ON } from "@/data";
+import { journeySpan, stackRows, stackYears, repoLanguages, OWN_PUBLIC_REPOS, PUBLIC_REPOS, COUNTED_ON } from "@/data";
 import { StackRow } from "@/types";
 import SectionHead from "@/components/ui/SectionHead";
 import Reveal from "@/components/ui/Reveal";
@@ -23,7 +23,7 @@ export default function StackSection() {
         <div className="stack-grid">
           <Reveal className="card matrix-wrap">
             <table className="matrix">
-              <caption className="sr-only">Technologies used per year, 2022 to 2026</caption>
+              <caption className="sr-only">Technologies used per year, {journeySpan.first} to {journeySpan.last}</caption>
               <thead>
                 <tr>
                   <th scope="col" style={{ textAlign: "left", paddingLeft: 0 }}>
@@ -31,10 +31,15 @@ export default function StackSection() {
                   </th>
                   {stackYears.map((y) => (
                     <th key={y} scope="col">
-                      {y}
+                      <span className="yr-full">{y}</span>
+                      <span className="yr-short" aria-hidden="true">
+                        ’{String(y).slice(2)}
+                      </span>
                     </th>
                   ))}
-                  <th scope="col">Years</th>
+                  <th scope="col" className="col-years">
+                    Years
+                  </th>
                 </tr>
               </thead>
               <tbody>
@@ -90,7 +95,7 @@ function GroupRows({ group, rows }: { group: string; rows: StackRow[] }) {
               </td>
             );
           })}
-          <td className="years-count">{row.years.length}</td>
+          <td className="years-count col-years">{row.years.length}</td>
         </tr>
       ))}
     </>

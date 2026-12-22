@@ -22,7 +22,18 @@ export default function Contact() {
             <ContactInfo />
             <SocialLinks />
           </Reveal>
-          <Reveal className="card" delay={80}>
+          <Reveal className="card card-term" delay={80}>
+            <div className="term-bar" aria-hidden="true">
+              <span className="term-dots">
+                <i />
+                <i />
+                <i />
+              </span>
+              <span>
+                <span className="term-prompt">~/contact $</span> new-message
+                <span className="term-caret" />
+              </span>
+            </div>
             <ContactForm />
           </Reveal>
         </div>

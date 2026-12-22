@@ -71,7 +71,9 @@ export default function About() {
                 <li key={module.code}>
                   <span className="ledger-key">{module.code}</span>
                   <div className="ledger-body">
-                    <h4>{module.name}</h4>
+                    <h4>
+                      {module.name} <span className="ledger-term">{module.term}</span>
+                    </h4>
                     <p>{module.text}</p>
                     {module.links && <TextLinks links={module.links} context={module.code} />}
                   </div>

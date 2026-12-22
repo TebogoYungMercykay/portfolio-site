@@ -6,6 +6,7 @@ import { poppins, montserrat, mono } from "./fonts";
 import SiteBackdrop from "@/components/ui/SiteBackdrop";
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
+import BackToTop from "@/components/ui/BackToTop";
 import "boxicons/css/boxicons.min.css";
 import "./globals.css";
 
@@ -104,6 +105,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         <Header />
         {children}
         <Footer />
+        <BackToTop />
         <Analytics />
       </body>
     </html>

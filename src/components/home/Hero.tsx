@@ -1,8 +1,8 @@
-import Image from "next/image";
 import type { CSSProperties } from "react";
 import { hero, profile } from "@/data";
 import ContactIntentLink from "@/components/ui/ContactIntentLink";
 import SocialLinks from "@/components/common/SocialLinks";
+import HeroArt from "./HeroArt";
 
 const delay = (ms: number) => ({ "--delay": `${ms}ms` }) as CSSProperties;
 
@@ -39,14 +39,7 @@ export default function Hero() {
 
         <div className="hero-art-wrap">
           <figure className="hero-art">
-            <Image
-              src={profile.heroArt}
-              alt="Minimalist illustration of Batman in shadow, lit from the upper right"
-              width={900}
-              height={1296}
-              priority
-              sizes="(max-width: 860px) 320px, 440px"
-            />
+            <HeroArt />
           </figure>
           <p className="signature signature-ruled">{profile.name}</p>
         </div>

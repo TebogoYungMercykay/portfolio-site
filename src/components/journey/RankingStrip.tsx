@@ -64,7 +64,7 @@ export default function RankingStrip() {
           ))}
         </Reveal>
 
-        <p className="fine mt-8" style={{ maxWidth: "70ch" }}>
+        <p className="fine mt-8">
           Since 2026 most of my work is in private repositories, so it no longer shows on the public commits list.
         </p>
       </div>

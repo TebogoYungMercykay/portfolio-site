@@ -1,7 +1,7 @@
 import { ContactIntent, Stat } from "@/types";
 import { CRYSTALFORGE_START, monthLong } from "./experience";
 import { totalContributions } from "./journey";
-import { PUBLIC_REPOS } from "./projects";
+import { PUBLIC_REPOS_LABEL } from "./projects";
 
 export const profile = {
   name: "Sello Selepe",
@@ -9,7 +9,6 @@ export const profile = {
   role: "Software Developer",
   company: "CrystalForge Technologies",
   location: "Midrand, Johannesburg",
-  heroArt: "/images/hero-art.png",
 };
 
 export const hero = {
@@ -21,8 +20,8 @@ export const hero = {
 
 export const homeStats: Stat[] = [
   { value: totalContributions.toLocaleString("en-US"), label: "GitHub contributions", href: "/journey#contributions" },
-  { value: "#4", label: "most active in South Africa, 2024", href: "/journey#rankings", tone: "warm" },
-  { value: String(PUBLIC_REPOS), label: "public repositories", href: "https://github.com/TebogoYungMercykay" },
+  { value: "#4", label: "most active GitHub contributor in South Africa, 2024", href: "/journey#rankings", tone: "warm" },
+  { value: PUBLIC_REPOS_LABEL, label: "public repositories", href: "https://github.com/TebogoYungMercykay" },
   { value: "Hons", label: "BSc (Hons) Computer Science", href: "#about" },
 ];
 
@@ -32,8 +31,20 @@ export const about = [
 ];
 
 export const contactIntents: Record<ContactIntent, { label: string; subject: string; message: string }> = {
-  general: { label: "General enquiry", subject: "General enquiry", message: "" },
+  role: {
+    label: "Role",
+    subject: "Role opportunity",
+    message: "Hi Sello, we have a role that may suit you and would like to talk. Here are the details:",
+  },
+  project: {
+    label: "Project",
+    subject: "Project enquiry",
+    message: "Hi Sello, I have a project I'd like to discuss with you. Here's a short overview:",
+  },
+  general: {
+    label: "General enquiry",
+    subject: "General enquiry",
+    message: "Hi Sello, I came across your portfolio and wanted to get in touch.",
+  },
   cv: { label: "Request CV", subject: "Request for CV", message: "Hi Sello, could you send me your latest CV?" },
-  project: { label: "Project", subject: "Project enquiry", message: "" },
-  role: { label: "Role", subject: "Role opportunity", message: "" },
 };

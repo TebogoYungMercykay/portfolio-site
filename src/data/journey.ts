@@ -19,6 +19,16 @@ export const yearlyContributions = [
 
 export const totalContributions = yearlyContributions.reduce((sum, y) => sum + y.count, 0);
 
+const NUMBER_WORDS = ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven", "twelve"];
+/** The years the journey covers, derived from the data so the wording grows with it. */
+export const journeySpan = (() => {
+  const first = yearlyContributions[0].year;
+  const last = yearlyContributions[yearlyContributions.length - 1].year;
+  const count = last - first + 1;
+  const word = NUMBER_WORDS[count] ?? String(count);
+  return { first, last, count, word, Word: word[0].toUpperCase() + word.slice(1) };
+})();
+
 /** 2026 contributions per month, Jan–Dec (to 22 Dec). */
 export const monthly2026 = [52, 495, 1953, 762, 355, 79, 55, 465, 95, 123, 85, 479];
 
@@ -103,9 +113,9 @@ export const journeyYears: JourneyYear[] = [
     publicReposCreated: 22,
     context: [
       "Second year of BSc; Computer Laboratory Technician at UP from February.",
-      "Monkey & River Hackathon, top 3 (September).",
+      "Monkey & River Hackathon, winners (September).",
       "Umuzi Web Development Bootcamp (Oct–Nov).",
-      "Nemisa Data Science Datathon, top 5 (November).",
+      "Nemisa Data Science Datathon, winners (November).",
       "The first version of this portfolio (July).",
     ],
     entered: ["PostgreSQL (PL/pgSQL)", "WebSockets", "Ionic", "x86 Assembly", "Design patterns", "Concurrency", ".NET", "FastAPI"],
@@ -141,7 +151,7 @@ export const journeyYears: JourneyYear[] = [
   {
     year: 2025,
     tag: "graduate · Map2Tech + SmartKing",
-    headline: "Shipping for clients",
+    headline: "Shipping for clients, and a startup",
     contributions: 3000,
     publicReposCreated: 6,
     context: [
@@ -163,7 +173,7 @@ export const journeyYears: JourneyYear[] = [
   {
     year: 2026,
     tag: "Hons + SmartKing + CrystalForge",
-    headline: "A startup, Honours and a full-time role",
+    headline: "Honours, the platform and a full-time role",
     contributions: 4998,
     partial: "to 22 Dec",
     breakdown: "4,794 private",

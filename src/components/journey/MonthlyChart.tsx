@@ -16,6 +16,7 @@ export default function MonthlyChart() {
   const bars = monthly2026.map((value, i) => ({
     key: `m2026-${i}`,
     label: MONTHS[i],
+    shortLabel: MONTHS[i][0],
     value,
     showValue: peaks.includes(i),
     tip: `${MONTHS[i]} 2026 · ${fmt(value)}`,

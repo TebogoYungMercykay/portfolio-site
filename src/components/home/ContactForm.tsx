@@ -11,6 +11,11 @@ type FormStatus = "idle" | "loading" | "success" | "error";
 
 const initialFormData: FormData = { name: "", email: "", mobile_number: "", subject: "", message: "" };
 
+/** Text the form filled in itself, as opposed to something the visitor wrote. */
+const presetSubjects = new Set(Object.values(contactIntents).map((p) => p.subject));
+const presetMessages = new Set(Object.values(contactIntents).map((p) => p.message));
+const isPreset = (value: string, presets: Set<string>) => !value.trim() || presets.has(value);
+
 const fields: { id: keyof FormData; type: string; label: string; placeholder: string; autoComplete: string }[] = [
   { id: "name", type: "text", label: "Full name", placeholder: "Jane Doe", autoComplete: "name" },
   { id: "email", type: "email", label: "Email address", placeholder: "jane@company.com", autoComplete: "email" },
@@ -42,9 +47,9 @@ export default function ContactForm() {
     setIntent(next);
     setFormData((prev) => ({
       ...prev,
-      subject: preset.subject,
-      // Keep anything the visitor already typed; only fill an empty message.
-      message: prev.message.trim() ? prev.message : preset.message,
+      // Swap both for the new option's text, unless the visitor has written their own.
+      subject: isPreset(prev.subject, presetSubjects) ? preset.subject : prev.subject,
+      message: isPreset(prev.message, presetMessages) ? preset.message : prev.message,
     }));
   };
 

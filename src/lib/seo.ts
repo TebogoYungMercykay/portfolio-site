@@ -7,9 +7,10 @@
  *   Tier 3 — Long-tail: "hire software developer South Africa"
  */
 
-import { totalContributions } from "@/data/journey";
+import { totalContributions, journeySpan } from "@/data/journey";
 
 const TOTAL = totalContributions.toLocaleString("en-US");
+const { first: FIRST_YEAR, last: LAST_YEAR, Word: YEARS_WORD } = journeySpan;
 
 export const SITE_URL = "https://www.tebogoyungmercykay.co.za";
 
@@ -134,12 +135,12 @@ export const PAGE_SEO = {
     ],
   },
   journey: {
-    title: "Journey — Five Years of Code, 2022–2026",
+    title: `Journey — ${YEARS_WORD} Years of Code, ${FIRST_YEAR}–${LAST_YEAR}`,
     description:
-      `Year by year from 2022 to 2026: ${TOTAL} GitHub contributions, #4 most active contributor in South Africa for 2024, and the stack behind each role and degree.`,
-    ogTitle: "Five years of code, year by year — Sello Selepe",
+      `Year by year from ${FIRST_YEAR} to ${LAST_YEAR}: ${TOTAL} GitHub contributions, #4 most active contributor in South Africa for 2024, and the stack behind each role and degree.`,
+    ogTitle: `${YEARS_WORD} years of code, year by year — Sello Selepe`,
     ogDescription:
-      `${TOTAL} GitHub contributions, #4 most active in South Africa for 2024, and how the stack moved from C++ and Java to Vue, TypeScript and PostgreSQL.`,
+      `${TOTAL} GitHub contributions, #4 most active GitHub contributor in South Africa for 2024, and how the stack moved from C++ and Java to Vue, TypeScript and PostgreSQL.`,
     canonicalPath: "/journey",
     keywords: [
       "GitHub contributions South Africa",
