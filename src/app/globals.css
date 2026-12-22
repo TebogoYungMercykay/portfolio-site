@@ -30,7 +30,7 @@
   --bad: #f08a8f;
   --sketch: #c3ccd5;
   --art-eye: #7ab8ff;
-  --to-top-shade: rgba(0, 0, 0, 0.85);
+  --to-top-shade: color-mix(in srgb, var(--accent) 70%, transparent);
   --grid-hover: rgba(127, 182, 204, 0.24);
   --band-0: rgba(127, 182, 204, 0);
   --band-1: rgba(127, 182, 204, 0.018);
@@ -65,7 +65,7 @@
   --bad: #b02e36;
   --sketch: #2a3139;
   --art-eye: #3b82f6;
-  --to-top-shade: rgba(12, 24, 33, 0.38);
+  --to-top-shade: color-mix(in srgb, var(--accent) 45%, transparent);
   --grid-hover: rgba(31, 100, 128, 0.18);
   --band-0: rgba(31, 100, 128, 0);
   --band-1: rgba(31, 100, 128, 0.04);
