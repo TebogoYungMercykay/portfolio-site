@@ -21,7 +21,7 @@ export const BRAND = {
   name: "Sello Selepe",
   shortName: "TebogoYungMercykay",
   alternateNames: ["Selepe Sello", "TebogoYungMercykay"],
-  title: "Sello Selepe — Software Developer",
+  title: "Sello Selepe - Software Developer",
   tagline: "Full-stack developer by day, learning cybersecurity by night",
   description:
     "Sello Selepe is a full-stack Software Developer in Johannesburg, South Africa: co-founder of SmartKing Agriculture, developer at CrystalForge Technologies, and learning cybersecurity. BSc (Hons) Computer Science, University of Pretoria.",
@@ -113,10 +113,10 @@ export interface PageSEO {
  */
 export const PAGE_SEO = {
   home: {
-    title: "Software Developer — Vue, TypeScript & PostgreSQL",
+    title: "Software Developer - Vue, TypeScript & PostgreSQL",
     description:
       "Sello Selepe, a full-stack Software Developer in Johannesburg: co-founder of SmartKing Agriculture, developer at CrystalForge, learning cybersecurity.",
-    ogTitle: "Sello Selepe — Software Developer",
+    ogTitle: "Sello Selepe - Software Developer",
     ogDescription:
       "Full-stack Software Developer, co-founder of SmartKing Agriculture and developer at CrystalForge Technologies. BSc (Hons) Computer Science, University of Pretoria. #4 most active GitHub contributor in South Africa, 2024.",
     canonicalPath: "/",
@@ -134,10 +134,10 @@ export const PAGE_SEO = {
     ],
   },
   journey: {
-    title: `Journey — ${YEARS_WORD} Years of Code, ${FIRST_YEAR}–${LAST_YEAR}`,
+    title: `Journey - ${YEARS_WORD} Years of Code, ${FIRST_YEAR}-${LAST_YEAR}`,
     description:
       `Year by year from ${FIRST_YEAR} to ${LAST_YEAR}: ${TOTAL} GitHub contributions, #4 most active contributor in South Africa for 2024, and the stack behind each role and degree.`,
-    ogTitle: `${YEARS_WORD} years of code, year by year — Sello Selepe`,
+    ogTitle: `${YEARS_WORD} years of code, year by year - Sello Selepe`,
     ogDescription:
       `${TOTAL} GitHub contributions, #4 most active GitHub contributor in South Africa for 2024, and how the stack moved from C++ and Java to Vue, TypeScript and PostgreSQL.`,
     canonicalPath: "/journey",

@@ -93,7 +93,7 @@ export const journeyYears: JourneyYear[] = [
     publicReposCreated: 17,
     context: [
       "First year of BSc Computer Science at the University of Pretoria.",
-      "ALX-T Cloud Development Nanodegree (AWS, Udacity), Aug–Oct: finished three weeks early, in the top four.",
+      "ALX-T Cloud Development Nanodegree (AWS, Udacity), Aug-Oct: finished three weeks early, in the top four.",
       "EPF Tech Hub Heritage Hackathon in October.",
       "STARS Mentorship Programme.",
     ],
@@ -115,7 +115,7 @@ export const journeyYears: JourneyYear[] = [
     context: [
       "Second year of BSc; Computer Laboratory Technician at UP from February.",
       "Monkey & River Hackathon, winners (September).",
-      "Umuzi Web Development Bootcamp (Oct–Nov).",
+      "Umuzi Web Development Bootcamp (Oct-Nov).",
       "Nemisa Data Science Datathon, winners (November).",
       "The first version of this portfolio (July).",
     ],
@@ -137,7 +137,7 @@ export const journeyYears: JourneyYear[] = [
     context: [
       "Third year of BSc; Software Developer at Virtu-Tech from January.",
       "COS301 capstone: The Republic.",
-      "Tutored Grade 12 IT at Axiom (Aug–Oct).",
+      "Tutored Grade 12 IT at Axiom (Aug-Oct).",
       "MathWorks MATLAB and Machine Learning certificates (May).",
       "Lab technician role ended in February.",
     ],
@@ -179,7 +179,7 @@ export const journeyYears: JourneyYear[] = [
     publicReposCreated: 3,
     context: [
       "Wrapped up Map2Tech in January, then built SmartKing Agriculture's public site and its farm decision-support platform as the sole developer.",
-      "BSc (Hons) Computer Science at UP, February to November: completed.",
+      "BSc (Hons) Computer Science at UP, February to November.",
       `Joined CrystalForge Technologies as a Junior Frontend Developer on 1 ${cfMonth} and finished Honours alongside it.`,
       "Almost all of this year's work is in private repositories: 4,794 of 4,998 contributions, most of them SmartKing.",
     ],

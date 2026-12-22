@@ -42,7 +42,7 @@ export default function ContributionChart() {
               <tr key={y.year}>
                 <td className="num">{y.year}</td>
                 <td className="num">{fmt(y.count)}</td>
-                <td>{[breakdowns[y.year], y.partial].filter(Boolean).join(" · ") || "—"}</td>
+                <td>{[breakdowns[y.year], y.partial].filter(Boolean).join(" · ") || "-"}</td>
               </tr>
             ))}
             <tr>
@@ -52,7 +52,7 @@ export default function ContributionChart() {
               <td className="num">
                 <strong>{fmt(totalContributions)}</strong>
               </td>
-              <td>—</td>
+              <td>-</td>
             </tr>
           </tbody>
         </table>
