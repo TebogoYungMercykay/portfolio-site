@@ -13,7 +13,7 @@ export const profile = {
 
 export const hero = {
   greeting: "Hi there, Hero...",
-  role: profile.role,
+  role: "Software Engineer",
   /** By day, by night: the developer and the security learner. */
   lede: "I build secure, scalable applications end to end, with software engineering and DevOps at the core and a curiosity for cloud, cybersecurity and data science. After dark, I'm learning how to defend it.",
 };

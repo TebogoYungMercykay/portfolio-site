@@ -943,6 +943,8 @@ section[id],
 .ha .fg { fill: var(--ground); }
 .ha .eye { fill: var(--art-eye); opacity: 0.75; }
 .ha .halo { fill: var(--art-eye); opacity: 0.4; }
+/* Eye catchlights stay light in both themes, so the owl looks straight ahead. */
+.ha .glint { fill: #eef2f5; }
 .ha .dot { fill: var(--accent); }
 .ha .acc { fill: var(--accent); }
 .ha .tx { font-family: var(--font-mono), ui-monospace, monospace; fill: var(--ink-3); letter-spacing: 0.04em; }
