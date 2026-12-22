@@ -307,6 +307,30 @@ section[id],
   filter: drop-shadow(0 0 4px var(--accent));
 }
 
+/* Numbered steps read as a folder path from root: /home/01-about. */
+.eyebrow-path {
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  text-transform: none;
+}
+
+.eyebrow-path .index {
+  margin-right: 0;
+}
+
+.eyebrow-path .index::after {
+  display: none;
+}
+
+.eyebrow-path .path-root {
+  color: var(--ink-3);
+}
+
+.eyebrow-path .path-name {
+  color: var(--ink-2);
+}
+
 
 
 
@@ -924,6 +948,7 @@ section[id],
 .ha .eye { fill: var(--art-eye); opacity: 0.75; }
 .ha .halo { fill: var(--art-eye); opacity: 0.4; }
 .ha .dot { fill: var(--accent); }
+.ha .acc { fill: var(--accent); }
 .ha .tx { font-family: var(--font-mono), ui-monospace, monospace; fill: var(--ink-3); letter-spacing: 0.04em; }
 .ha .tx.ink { fill: var(--ink-2); }
 .ha .tx.acc { fill: var(--accent); }
@@ -1068,6 +1093,37 @@ a.stat:hover {
 .text-links a:hover {
   color: var(--accent-2);
   text-decoration-color: currentColor;
+}
+
+.col-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.col-head .col-title {
+  margin-bottom: 0;
+}
+
+/* A quiet arrow out to the full list: ink-3 until hovered. */
+.col-link {
+  display: inline-grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  color: var(--ink-3);
+  font-size: 1.25rem;
+  transition: color 0.2s var(--ease), background-color 0.2s var(--ease), transform 0.2s var(--ease);
+}
+
+.col-link:hover,
+.col-link:focus-visible {
+  color: var(--accent);
+  background: var(--accent-soft);
+  transform: translate(1px, -1px);
 }
 
 .col-title {
