@@ -106,6 +106,7 @@ export const experience: Role[] = [
     id: "axiom",
     company: "Axiom Private Tutoring",
     title: "IT Tutor",
+    location: "Hatfield, Pretoria",
     start: "2024-08",
     end: "2024-10",
     dateLabel: "Aug 2024 – Oct 2024",
