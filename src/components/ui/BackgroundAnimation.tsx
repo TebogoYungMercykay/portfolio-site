@@ -2,44 +2,85 @@
 
 import { useEffect, useRef } from "react";
 
+const COLS = 30;
+const ROWS = 30;
+
+/**
+ * The 30×30 hover grid. It sits behind all content, so CSS :hover would only
+ * fire in the gaps; one pointermove listener lights the cell under the mouse
+ * instead. As before, a cell is lit while the pointer is over it and fades over
+ * 2s (CSS) once the pointer leaves. Cells skipped by a fast move flash too, so
+ * the trail stays continuous.
+ */
 export default function BackgroundAnimation() {
-  const containerRef = useRef<HTMLDivElement>(null);
+  const gridRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    const container = containerRef.current;
-    if (!container) return;
+    const grid = gridRef.current;
+    if (!grid) return;
 
-    const numBoxes = 900;
-    for (let i = 0; i < numBoxes; i++) {
-      const box = document.createElement("div");
-      box.classList.add("colorBoxEffect");
-      container.appendChild(box);
+    const cells: HTMLDivElement[] = [];
+    const fragment = document.createDocumentFragment();
+    for (let i = 0; i < COLS * ROWS; i++) {
+      const cell = document.createElement("div");
+      cell.className = "grid-cell";
+      cells.push(cell);
+      fragment.appendChild(cell);
     }
+    grid.appendChild(fragment);
+
+    const cellAt = (col: number, row: number) =>
+      col < 0 || row < 0 || col >= COLS || row >= ROWS ? null : cells[row * COLS + col];
+
+    let current: { col: number; row: number; cell: HTMLDivElement } | null = null;
+
+    const release = (cell: HTMLDivElement | null) => {
+      // Let the lit state paint first, then start the 2s fade.
+      if (cell) requestAnimationFrame(() => cell.classList.remove("is-lit"));
+    };
+
+    const onMove = (event: PointerEvent) => {
+      if (event.pointerType !== "mouse") return;
+      const col = Math.floor(event.clientX / (window.innerWidth / COLS));
+      const row = Math.floor(event.clientY / (window.innerHeight / ROWS));
+      if (current && current.col === col && current.row === row) return;
+
+      if (current) {
+        const steps = Math.max(Math.abs(col - current.col), Math.abs(row - current.row));
+        for (let s = 1; s < steps; s++) {
+          const between = cellAt(
+            Math.round(current.col + ((col - current.col) * s) / steps),
+            Math.round(current.row + ((row - current.row) * s) / steps)
+          );
+          between?.classList.add("is-lit");
+          release(between);
+        }
+        release(current.cell);
+      }
+
+      const cell = cellAt(col, row);
+      if (!cell) {
+        current = null;
+        return;
+      }
+      cell.classList.add("is-lit");
+      current = { col, row, cell };
+    };
+
+    const onLeave = () => {
+      if (current) release(current.cell);
+      current = null;
+    };
+
+    window.addEventListener("pointermove", onMove, { passive: true });
+    document.documentElement.addEventListener("pointerleave", onLeave);
 
     return () => {
-      while (container.firstChild && container.children.length > 1) {
-        container.removeChild(container.lastChild!);
-      }
+      window.removeEventListener("pointermove", onMove);
+      document.documentElement.removeEventListener("pointerleave", onLeave);
+      cells.forEach((cell) => cell.remove());
     };
   }, []);
 
-  return (
-    <div
-      ref={containerRef}
-      className="fixed top-0 left-0 w-full h-screen grid overflow-hidden"
-      style={{ gridTemplateColumns: "repeat(30, 1fr)", gridTemplateRows: "repeat(30, 1fr)" }}
-    >
-      <div className="absolute top-0 left-0 w-full h-[300px] animate-animBack"
-        style={{
-          background: `linear-gradient(to bottom,
-            var(--grad1-animation-color) 0%,
-            var(--grad-animation-color) 35%,
-            var(--animation-color) 50%,
-            var(--grad-animation-color) 60%,
-            var(--grad1-animation-color) 100%
-          )`,
-        }}
-      />
-    </div>
-  );
+  return <div ref={gridRef} className="backdrop-grid" />;
 }

@@ -1,142 +1,126 @@
-// Data Types
+export type ThemeMode = "dark" | "light";
 
 export interface SocialMedia {
   name: string;
   url: string;
+  icon: string;
 }
 
-export interface EducationItem {
-  year: string;
-  institution: string;
-  details: string;
-  group?: string;
+export interface Stat {
+  value: string;
+  label: string;
+  note?: string;
+  href?: string;
+  tone?: "warm";
 }
 
-export interface ExperienceItem {
-  year: string;
-  position: string;
-  details: string;
-  group?: string;
-}
-
-export interface AboutData {
+export interface RoleChild {
   name: string;
-  imagesrc: string;
-  description: string;
-  education: EducationItem[];
-  experience: ExperienceItem[];
+  dateLabel: string;
+  text: string;
+  stack: string[];
+  href?: string;
 }
 
-export interface LanguageProgress {
-  name: string;
-  percentage: number;
-}
-
-export interface LanguageIcon {
+export interface Role {
   id: string;
-  imagesrc: string;
-  altText: string;
-  style: number;
+  company: string;
+  title: string;
+  /** "YYYY-MM" */
+  start: string;
+  /** "YYYY-MM", or null while current */
+  end: string | null;
+  dateLabel: string;
+  current?: boolean;
+  /** Where the company is based, e.g. "Sandton". */
+  location?: string;
+  kind: "role" | "freelance" | "support";
+  summary?: string;
+  bullets: string[];
+  stack: string[];
+  children?: RoleChild[];
+  links?: LinkItem[];
 }
 
-export interface LanguageDetail {
-  id: number;
-  imagesrc: string;
+export interface EducationEntry {
+  id: string;
+  qualification: string;
+  institution: string;
+  dateLabel: string;
+  status?: string;
+  summary: string;
+  focus?: string[];
+}
+
+export interface LinkItem {
+  label: string;
+  href: string;
+}
+
+export interface HonoursModule {
+  code: string;
   name: string;
-  description: string;
-  repositories: string;
+  text: string;
+  stack: string[];
+  links?: LinkItem[];
+}
+
+export interface Certification {
+  date: string;
+  name: string;
+  issuer: string;
+  note?: string;
+  /** Kept for the CV and structured data, left off the home page. */
+  minor?: boolean;
 }
 
 export interface Project {
+  slug: string;
   title: string;
-  subtitle?: string;
-  image: string;
-  bgColor?: string;
+  kind: string;
+  year: number;
   description: string;
-  clientSide?: string;
-  serverSide?: string;
-  concepts?: string;
-  githubLink?: string;
+  tags: string[];
+  featured?: boolean;
   liveLink?: string;
+  githubLink?: string;
+  extraLinks?: LinkItem[];
+  schemaType: "WebApplication" | "SoftwareApplication" | "WebAPI";
 }
 
-// Theme Types
+export type ContactIntent = "general" | "cv" | "project" | "role";
 
-export type ThemeMode = "dark" | "light";
-
-export interface ThemeColors {
-  "--bg-color": string;
-  "--black-color": string;
-  "--second-bg-color": string;
-  "--animation-color": string;
-  "--grad-animation-color": string;
-  "--grad1-animation-color": string;
-  "--text-color": string;
-  "--main-color": string;
-  "--main-box-color": string;
-  "--lang-color": string;
-  "--lang-color-yel": string;
-  "--transparent-bg-color": string;
-  "--grey-color": string;
-  "--projects-grey-color": string;
-  "--contact-input-hover": string;
-  "--color-box-effect": string;
+export interface RankSnapshot {
+  list: "commits" | "all";
+  /** list date, "YYYY-MM-DD" */
+  date: string;
+  rank: number;
+  count: number;
+  archiveUrl: string;
 }
 
-// Component Props
-
-export interface SectionProps {
-  className?: string;
-}
-
-export interface JourneyCardProps {
-  year: string;
-  title: string;
-  details: string;
-  connectToNext?: boolean;
-}
-
-export interface JourneyTimelineProps {
-  education: EducationItem[];
-  experience: ExperienceItem[];
-}
-
-export interface ProgressBarProps {
+export interface JourneyRepo {
   name: string;
-  percentage: number;
-}
-
-export interface SkillsSectionProps {
-  mostUsed: LanguageProgress[];
-  additional: LanguageProgress[];
-}
-
-export interface SkillsColumnProps {
-  title: string;
-  languages: LanguageProgress[];
-}
-
-export interface ProfileImageProps {
-  src: string;
-  alt: string;
-  size?: string;
-}
-
-export interface LinkButtonProps {
   href: string;
-  icon?: string;
-  label: string;
-  external?: boolean;
+  note?: string;
+  live?: string;
 }
 
-export interface SocialLinksProps {
-  className?: string;
+export interface JourneyYear {
+  year: number;
+  tag: string;
+  headline: string;
+  contributions: number;
+  partial?: string;
+  breakdown?: string;
+  publicReposCreated: number;
+  context: string[];
+  entered: string[];
+  repos: JourneyRepo[];
 }
 
-export interface ProjectCardProps {
-  project: Project;
-}
-
-export interface ProjectsGridProps {
-  projects: Project[];
+export interface StackRow {
+  name: string;
+  group: "Languages" | "Frontend" | "Backend & data" | "Cloud & tooling" | "Security";
+  years: number[];
 }
