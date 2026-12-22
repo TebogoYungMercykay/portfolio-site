@@ -32,7 +32,7 @@ export const experience: Role[] = [
   {
     id: "crystalforge",
     company: "CrystalForge Technologies",
-    location: "Sandton",
+    location: "Sandton, Johannesburg",
     title: "Software Developer",
     start: CRYSTALFORGE_START,
     end: null,
@@ -51,7 +51,7 @@ export const experience: Role[] = [
   {
     id: "smartking",
     company: "SmartKing Agriculture",
-    location: "Woodmead",
+    location: "Woodmead, Johannesburg",
     title: "Co-founder & CTO",
     start: "2025",
     end: null,
@@ -71,7 +71,7 @@ export const experience: Role[] = [
   {
     id: "map2tech",
     company: "Map2Tech",
-    location: "Cape Town",
+    location: "Century City, Cape Town",
     title: "Software Developer",
     start: "2025-10",
     end: "2026-01",

@@ -81,7 +81,7 @@ export default function JourneyPage() {
                 id="contributions-title"
                 eyebrow="Contributions"
                 title="The shape of it"
-                lede="Every commit, pull request, review and issue GitHub counted, public and private. 2024 was the high point: the final year of my BSc, alongside a developer role."
+                lede="Every commit, pull request, review and issue GitHub counted, public and private. 2024 was the high point: my third year of BSc, alongside a developer role."
               />
             </Reveal>
             <Reveal className="card chart-card">

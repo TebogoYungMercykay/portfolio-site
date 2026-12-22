@@ -41,7 +41,6 @@ export default function Hero() {
           <figure className="hero-art">
             <HeroArt />
           </figure>
-          <p className="signature signature-ruled">{profile.name}</p>
         </div>
       </div>
     </section>
