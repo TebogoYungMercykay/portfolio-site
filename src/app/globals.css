@@ -1521,7 +1521,7 @@ a.stat:hover {
 
 .shot-contain img {
   object-fit: contain;
-  padding: 7%;
+  padding: var(--shot-inset, 7%);
 }
 
 .feature:hover .feature-shot img,

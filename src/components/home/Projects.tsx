@@ -24,7 +24,11 @@ function ProjectShot({ project, sizes, className }: { project: Project; sizes: s
   return (
     <div
       className={`${className} shot-${image.fit}`}
-      style={image.backdrop ? ({ "--shot-bg": image.backdrop } as CSSProperties) : undefined}
+      style={
+        image.backdrop || image.inset
+          ? ({ "--shot-bg": image.backdrop, "--shot-inset": image.inset } as CSSProperties)
+          : undefined
+      }
     >
       <Image src={image.src} alt={image.alt} width={image.width} height={image.height} sizes={sizes} />
     </div>
