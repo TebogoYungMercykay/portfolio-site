@@ -128,8 +128,9 @@ export const projects: Project[] = [
     title: "Networking in C++",
     kind: "Networking",
     year: 2025,
-    description: "HTTP, FTP, SMTP, POP3, LDAP and Telnet servers and clients built on raw sockets.",
-    tags: ["C++", "Sockets", "RFCs"],
+    description:
+      "Network protocols built from scratch on raw sockets, following their RFCs and using no networking libraries: an HTTP server with custom routing and form handling (in C++ and Java), FTP with separate control and data connections, SMTP and POP3 mail servers, a multi-user Telnet server with ANSI terminal support, an LDAP client that encodes and decodes binary messages, and CGI programs behind Apache.",
+    tags: ["C++", "Java", "Raw sockets", "Multithreading", "RFCs", "CGI", "Apache", "OpenLDAP"],
     githubLink: "https://github.com/TebogoYungMercykay/Computer-Networking-In-CPP",
     image: {
       src: "/images/projects/networking.jpg",

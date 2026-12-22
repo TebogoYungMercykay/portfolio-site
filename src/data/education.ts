@@ -10,7 +10,7 @@ export const education: EducationEntry[] = [
     institution: "University of Pretoria",
     dateLabel: "Feb 2026 – Nov 2026",
     status: "Completed",
-    focus: ["Cybersecurity", "Digital Forensics", "Threat Detection"],
+    focus: ["Cybersecurity", "Digital Forensics"],
     summary:
       "Focused on cybersecurity: research on insider-threat detection, two information security modules and digital forensics, with software engineering, data mining and educational software alongside.",
   },
