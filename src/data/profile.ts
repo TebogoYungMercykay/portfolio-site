@@ -15,7 +15,7 @@ export const hero = {
   greeting: "Hi there, Hero...",
   role: profile.role,
   /** By day, by night: the developer and the security learner. */
-  lede: "I build secure, scalable applications end to end, with software engineering and DevOps at the core. Cloud, cybersecurity and data science are where my curiosity runs, and the aim is always the same: fast, dependable software that solves real problems. After dark, I'm learning how to defend it.",
+  lede: "I build secure, scalable applications end to end, with software engineering and DevOps at the core and a curiosity for cloud, cybersecurity and data science. After dark, I'm learning how to defend it.",
 };
 
 export const homeStats: Stat[] = [
