@@ -2,109 +2,95 @@
 
 <img src="public/images/readme.png" style="width: 100%; height: 40%;" />
 
-Welcome to my personal portfolio website repository. This project showcases my skills, projects, and professional experience as a developer.
+Welcome to my personal portfolio website repository. This project showcases my skills, projects, and professional experience as a full-stack developer.
+
+**Live:** [www.tebogoyungmercykay.co.za](https://www.tebogoyungmercykay.co.za) · **Latest release:** [v6.0.0](https://github.com/TebogoYungMercykay/portfolio-site/releases/tag/v6.0.0)
+
+<p>
+  <img src=".github/assets/v6-home-dark.jpg" alt="Home page in the dark theme: the hero beside a line drawing of a hooded figure with glowing blue eyes" width="49%" />
+  <img src=".github/assets/v6-home-light.jpg" alt="Home page in the light theme" width="49%" />
+</p>
+<p>
+  <img src=".github/assets/v6-projects.jpg" alt="Projects section with picture cards for SmartKing Agriculture and the Insider Threat Baseline research" width="49%" />
+  <img src=".github/assets/v6-journey.jpg" alt="Journey page: yearly GitHub contributions from 2022 to 2026" width="49%" />
+</p>
 
 ## Overview
 
-This website highlights my background, technical skills, and selected projects. You can explore the site to learn more about my work and expertise.
+Two pages:
+
+- **`/`**: hero, about and Honours (with each module and its term), experience timeline, selected projects with pictures, a journey teaser and the contact form.
+- **`/journey`**: the career and tech stack year by year (2022 to 2026), with yearly and monthly GitHub contribution charts, committers.top rankings linked to their archived snapshots, and a technology-by-year matrix.
+
+The look is quiet and a little cyber: a near-black ground, a cold steel-blue accent, one warm accent used sparingly, terminal-style details (HUD corner brackets, a `~/contact $` prompt, mono labels) and original hero art drawn as inline SVG: a hooded figure in a plain mask, in thin pencil-like lines, whose eyes glow blue, with the "Hi there, Hero..." greeting from the previous site. Clean section heads (eyebrow, mono tag, display heading, lede) follow the style of [TreeTutor](https://tebogoyungmercykay.github.io/cos750_final_exam/).
 
 ## Tech Stack
 
-- **Framework:** Next.js (React)
+- **Framework:** Next.js (App Router, static export of both pages)
 - **Language:** TypeScript
-- **Styling:** Tailwind CSS, Custom CSS
-- **Fonts:** Poppins, Montserrat (self-hosted)
-- **Icons:** Boxicons, Bootstrap Icons
+- **Styling:** Tailwind CSS and a token-based global stylesheet (`src/app/globals.css`)
+- **Fonts:** Poppins, Montserrat and JetBrains Mono, all self-hosted via `next/font/local` (builds need no network)
+- **Icons:** Boxicons
+- **Charts:** hand-written SVG, no chart library
 - **Deployment:** Vercel, Docker
+
+## Design rules
+
+- **Width:** content sits in a 1360px container.
+- **Type:** no text renders below 16px (12pt) at any screen width, charts included. Charts are drawn at their real pixel width, so their labels never scale down.
+- **Responsive:** checked at 1440, 1024, 920, 820, 768, 390 and 360px with no horizontal overflow.
 
 ## Features
 
-- Dark/Light theme toggle with persistent preference
-- Responsive design with mobile navigation menu
-- Interactive languages carousel showcasing GitHub stats
-- Skill proficiency progress bars
-- Project portfolio grid with live demo and GitHub links
-- Contact form with validation (powered by SheetDB)
-- Animated background grid effect
-- Dynamic viewport ratio scaling for consistent sizing across breakpoints
-- **SEO Optimized** with meta tags, JSON-LD structured data, sitemap, and robots.txt
+- Dark and light themes, applied before first paint (no flash) and kept across pages
+- The hover grid background with its sweeping band, now driven by one pointer listener so it works behind content
+- Scroll-reveal and entrance animations that respect `prefers-reduced-motion`
+- Contact form (EmailJS) with intent chips (role, project, general, CV) that swap the subject and message, unless the visitor has typed their own; "Request my CV" in the hero pre-fills it
+- A floating back-to-top button that bobs gently, its shadow doing most of the work
+- Footer year read from the visitor's clock, so it never goes stale
+- Accessible charts: focusable bars with tooltips, text descriptions and a table view
+- **SEO:** metadata per page, JSON-LD built from the same data the pages render, generated Open Graph image, sitemap and robots.txt on the `www` origin
 
-## SEO Configuration
+## Editing content
 
-This portfolio website includes comprehensive SEO optimizations:
+All content lives in `src/data/`:
 
-- **Metadata Configuration** (`src/lib/seo.ts`): Centralized site metadata including title, description, keywords, author info, and Open Graph tags
-- **JSON-LD Structured Data** (`src/components/JsonLd.tsx`): Schema.org markup for better search engine understanding
-- **Dynamic Sitemap** (`src/app/sitemap.ts`): Auto-generated XML sitemap for search engine crawlers
-- **Robots.txt** (`src/app/robots.ts`): Crawler directives and sitemap reference
-- **Responsive Meta Tags**: Viewport configuration and mobile optimization
-- **Social Media Cards**: Open Graph and Twitter Card support for rich link previews
+| File | What it holds |
+| --- | --- |
+| `profile.ts` | Hero copy, about paragraphs, home stats, contact intents |
+| `experience.ts` | Roles; `CRYSTALFORGE_START` is the single source for the current role's start date |
+| `education.ts` | Degrees, Honours modules, certifications |
+| `projects.ts` | Selected projects (in display order, the first two featured), their pictures and the repository count |
+| `journey.ts` | Contribution counts, ranking snapshots, year chapters and the stack matrix |
+
+SEO constants (site URL, titles, keywords, FAQs) are in `src/lib/seo.ts`; bump `LAST_UPDATED` there when content changes.
+
+Project pictures live in `public/images/projects/`. Each project's `image` sets `fit: "cover"` for screenshots and illustrations, or `fit: "contain"` with a `backdrop` colour for logos.
 
 ## Project Structure
 
 ```text
-.
-├── Dockerfile                  # Container build configuration
-├── next.config.mjs             # Next.js configuration
-├── tailwind.config.ts          # Tailwind CSS theme and extensions
-├── tsconfig.json               # TypeScript compiler options
-├── postcss.config.mjs          # PostCSS plugins
-├── package.json                # Dependencies and scripts
-├── CODE_OF_CONDUCT.md          # Contribution guidelines
-├── LICENCE.md                  # Apache License
-├── code.md                     # Additional documentation
-└── src/
-    ├── app/
-    │   ├── globals.css         # Global styles, fonts, CSS variables, animations
-    │   ├── layout.tsx          # Root layout with metadata and icon imports
-    │   ├── page.tsx            # Main page composing all sections
-    │   ├── sitemap.ts          # Dynamic sitemap generation
-    │   └── robots.ts           # Robots.txt configuration
-    │
-    ├── components/
-    │   ├── common/
-    │   │   ├── LinkButton.tsx  # Reusable styled CTA button
-    │   │   └── SocialLinks.tsx # Social media icon links
-    │   ├── layout/
-    │   │   ├── Header.tsx      # Sticky header with nav and mobile menu
-    │   │   └── Footer.tsx      # Footer with copyright and scroll-to-top
-    │   ├── site/
-    │   │   ├── HomeSection.tsx      # Hero section orchestrator
-    │   │   ├── AboutSection.tsx     # Bio, education, and experience orchestrator
-    │   │   ├── PortfolioSection.tsx # Skills, carousel, and projects orchestrator
-    │   │   ├── ContactSection.tsx   # Contact form and info orchestrator
-    │   │   ├── ProjectCard.tsx      # Individual project card
-    │   │   └── partials/
-    │   │       ├── index.ts         # Barrel exports for partials
-    │   │       ├── HeroContent.tsx      # Hero text, animated title, CTAs
-    │   │       ├── ProfileImage.tsx     # Avatar with spinning border
-    │   │       ├── JourneyTimeline.tsx  # Education + experience columns
-    │   │       ├── JourneyCard.tsx      # Single timeline entry
-    │   │       ├── SkillsSection.tsx    # Dual progress bar columns
-    │   │       ├── ProjectsGrid.tsx     # Projects title and grid
-    │   │       ├── ContactInfo.tsx      # Address, email, phone block
-    │   │       └── ContactForm.tsx      # Form state, validation, submission
-    │   ├── ui/
-    │   │   ├── BackgroundAnimation.tsx  # Animated grid background
-    │   │   ├── LanguagesCarousel.tsx    # Orbiting language icon carousel
-    │   │   ├── ProgressBar.tsx          # Skill proficiency bar
-    │   │   └── ThemeToggle.tsx          # Dark/light mode toggle
-    │   └── JsonLd.tsx          # JSON-LD structured data component
-    │
-    ├── data/
-    │   ├── index.ts            # Barrel exports
-    │   ├── about-data.ts       # Education and experience entries
-    │   ├── languages-data.ts   # Language stats, icons, and details
-    │   ├── projects-data.ts    # Project portfolio entries
-    │   └── social-media.ts     # Social media links
-    │
-    ├── lib/
-    │   ├── helpers.ts          # Viewport ratio utility
-    │   ├── seo.ts              # Site metadata and SEO configuration
-    │   └── theme.ts            # Theme colors and toggle logic
-    │
-    └── types/
-        └── index.ts            # TypeScript interfaces and types
+src/
+├── app/
+│   ├── layout.tsx             # Shell: theme boot script, fonts, backdrop, header, footer
+│   ├── page.tsx               # Home
+│   ├── journey/page.tsx       # Journey
+│   ├── opengraph-image.tsx    # Generated share image
+│   ├── fonts.ts               # next/font setup
+│   ├── globals.css            # Tokens, components, motion
+│   ├── sitemap.ts
+│   └── robots.ts
+├── components/
+│   ├── home/                  # Hero, HeroArt, About, Experience, Projects, JourneyTeaser, Contact(+Form, Info)
+│   ├── journey/               # BarChart, ContributionChart, MonthlyChart, RankingStrip, YearRail, YearChapter, StackSection
+│   ├── layout/                # Header, Footer
+│   ├── ui/                    # SiteBackdrop, BackgroundAnimation, Reveal, SectionHead, StatStrip, StackLine, TextLinks,
+│   │                          #   ButtonLink, ContactIntentLink, ThemeToggle, BackToTop, CurrentYear
+│   ├── common/SocialLinks.tsx
+│   └── JsonLd.tsx
+├── data/                      # All content (see above)
+├── lib/                       # seo.ts, theme.ts
+└── types/index.ts
 ```
 
 ## Getting Started
@@ -119,11 +105,14 @@ npm run dev
 # Build for production
 npm run build
 
+# Lint
+npm run lint
+
 # Start production server
 npm start
 
 # Or run with Docker
-docker build -t portfolio.
+docker build -t portfolio .
 docker run -p 3000:3000 portfolio
 ```
 
@@ -131,14 +120,15 @@ Open [http://localhost:3000](http://localhost:3000) to view the site locally.
 
 ## Releases
 
-This site has evolved through multiple iterations. The current version is a complete rebuild in Next.js with TypeScript and Tailwind CSS, featuring comprehensive SEO optimization.
+This site has evolved through multiple iterations. v6 is a redesign on the same Next.js codebase: two pages, a new theme and a data-driven career journey.
 
 | Version                    | Stack                                    | Notable Features                                | Link                                                                                                     |
 | -------------------------- | ---------------------------------------- | ----------------------------------------------- | -------------------------------------------------------------------------------------------------------- |
-| **Next.js** (latest) | Next.js, TypeScript, Tailwind CSS        | SEO optimized with JSON-LD, sitemap, robots.txt | [v5.0.0](https://github.com/TebogoYungMercykay/Portfolio_Website_Repository_Javascript/releases/tag/v5.0.0) |
-| **v4.0.3**           | HTML, CSS, JavaScript, jQuery, Bootstrap | Legacy jQuery implementation                    | [v4.0.3](https://github.com/TebogoYungMercykay/Portfolio_Website_Repository_Javascript/releases/tag/v4.0.3) |
+| **v6.0.0**           | Next.js, TypeScript, Tailwind CSS        | Two-page redesign, career journey, cyber theme  | [v6.0.0](https://github.com/TebogoYungMercykay/portfolio-site/releases/tag/v6.0.0) |
+| **v5.0.0**           | Next.js, TypeScript, Tailwind CSS        | SEO optimized with JSON-LD, sitemap, robots.txt | [v5.0.0](https://github.com/TebogoYungMercykay/portfolio-site/releases/tag/v5.0.0) |
+| **v4.0.3**           | HTML, CSS, JavaScript, jQuery, Bootstrap | Legacy jQuery implementation                    | [v4.0.3](https://github.com/TebogoYungMercykay/portfolio-site/releases/tag/v4.0.3) |
 
-View all previous releases: [All Releases](https://github.com/TebogoYungMercykay/Portfolio_Website_Repository_Javascript/releases)
+View all previous releases: [All Releases](https://github.com/TebogoYungMercykay/portfolio-site/releases)
 
 ## License
 
@@ -151,7 +141,8 @@ This project is licensed under the Apache License. Please take a look at the [LI
 - WhatsApp/Mobile: +27 66 411 0178
 - Email: [sbkskhalo.kq@gmail.com](mailto:sbkskhalo.kq@gmail.com)
 - LinkedIn: [in/sello-selepe-tebogoyungmercykay](https://www.linkedin.com/in/sello-selepe-tebogoyungmercykay)
-- GitHub Profile: [Portfolio Website Link](https://tebogoyungmercykay.vercel.app)
+- GitHub: [TebogoYungMercykay](https://github.com/TebogoYungMercykay)
+- Website: [www.tebogoyungmercykay.co.za](https://www.tebogoyungmercykay.co.za)
 
 Feel free to reach out for collaboration, networking, or questions. Thank you for visiting my portfolio.
 

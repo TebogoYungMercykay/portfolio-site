@@ -1,40 +1,26 @@
-"use client";
-
-import { useEffect } from "react";
-import { updateViewportRatios } from "@/lib/helpers";
-import { applyTheme, getStoredTheme } from "@/lib/theme";
-
-import BackgroundAnimation from "@/components/ui/BackgroundAnimation";
-import Header from "@/components/layout/Header";
-import Footer from "@/components/layout/Footer";
-import HomeSection from "@/components/site/HomeSection";
-import AboutSection from "@/components/site/AboutSection";
-import PortfolioSection from "@/components/site/PortfolioSection";
-import ContactSection from "@/components/site/ContactSection";
+import JsonLd from "@/components/JsonLd";
+import Hero from "@/components/home/Hero";
+import About from "@/components/home/About";
+import Experience from "@/components/home/Experience";
+import Projects from "@/components/home/Projects";
+import JourneyTeaser from "@/components/home/JourneyTeaser";
+import Contact from "@/components/home/Contact";
+import StatStrip from "@/components/ui/StatStrip";
+import { homeStats } from "@/data";
 
 export default function Home() {
-  useEffect(() => {
-    // Apply stored theme
-    applyTheme(getStoredTheme());
-
-    // Viewport ratio management
-    updateViewportRatios();
-    window.addEventListener("resize", updateViewportRatios);
-
-    return () => {
-      window.removeEventListener("resize", updateViewportRatios);
-    };
-  }, []);
-
   return (
     <>
-      <Header />
-      <BackgroundAnimation />
-      <HomeSection />
-      <AboutSection />
-      <PortfolioSection />
-      <ContactSection />
-      <Footer />
+      <JsonLd />
+      <main id="main">
+        <Hero />
+        <StatStrip stats={homeStats} />
+        <About />
+        <Experience />
+        <Projects />
+        <JourneyTeaser />
+        <Contact />
+      </main>
     </>
   );
 }

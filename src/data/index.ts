@@ -1,9 +1,6 @@
-export { aboutData } from "./about-data";
-export { projectsData } from "./projects-data";
 export { socialMediaData } from "./social-media";
-export {
-  mostUsedLanguages,
-  additionalLanguages,
-  languageIcons,
-  languageDetails,
-} from "./languages-data";
+export * from "./profile";
+export * from "./experience";
+export * from "./education";
+export * from "./projects";
+export * from "./journey";

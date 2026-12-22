@@ -1,21 +1,24 @@
 {
-  "name": "Selepe Sello — Software Engineer & Developer",
-  "short_name": "Selepe Sello",
-  "description": "Software Engineer and Computer Science graduate specializing in full-stack development, DevOps, AWS Cloud, and cybersecurity.",
+  "name": "Sello Selepe \u2014 Software Developer",
+  "short_name": "Sello Selepe",
+  "description": "Sello Selepe is a full-stack Software Developer in Johannesburg, South Africa: co-founder of SmartKing Agriculture and developer at CrystalForge Technologies.",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#1a1a1a",
-  "theme_color": "#1a1a1a",
-  "orientation": "portrait-primary",
+  "background_color": "#06090d",
+  "theme_color": "#06090d",
   "scope": "/",
   "lang": "en",
-  "categories": ["technology", "portfolio", "software"],
+  "categories": [
+    "technology",
+    "portfolio",
+    "software"
+  ],
   "icons": [
     {
       "src": "/images/teyumek-g.png",
-      "sizes": "192x192",
+      "sizes": "1024x1024",
       "type": "image/png",
-      "purpose": "any maskable"
+      "purpose": "any"
     }
   ]
 }
