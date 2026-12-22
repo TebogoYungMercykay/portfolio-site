@@ -52,7 +52,7 @@ export const experience: Role[] = [
     id: "smartking",
     company: "SmartKing Agriculture",
     location: "Woodmead",
-    title: "Co-founder & Full-Stack Developer",
+    title: "Co-founder & CTO",
     start: "2025",
     end: null,
     dateLabel: "2025 – Present",
