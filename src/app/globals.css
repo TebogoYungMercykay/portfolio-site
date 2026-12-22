@@ -782,7 +782,7 @@ section[id],
   min-height: calc(100svh - var(--header-h));
   display: grid;
   align-items: center;
-  padding-block: clamp(40px, 8vw, 96px);
+  padding-block: clamp(56px, 10vw, 136px);
 }
 
 .hero-grid {
@@ -794,7 +794,12 @@ section[id],
 
 .hero-copy {
   display: grid;
-  gap: 22px;
+  gap: 28px;
+}
+
+.hero-copy .lede {
+  font-size: clamp(1.125rem, 1.7vw, 1.4rem);
+  max-width: 56ch;
 }
 
 .hero-title {
@@ -809,7 +814,7 @@ section[id],
 }
 
 .hero-name {
-  font: 700 clamp(2.6rem, 6vw, 4.75rem)/1.02 var(--font-poppins), system-ui, sans-serif;
+  font: 700 clamp(2.8rem, 6.6vw, 5.5rem)/1.02 var(--font-poppins), system-ui, sans-serif;
   letter-spacing: -0.03em;
   color: var(--ink-2);
 }
@@ -823,7 +828,7 @@ section[id],
   --sweep: 7s;
   position: relative;
   display: inline-block;
-  font: 700 clamp(1.6rem, 3.4vw, 2.6rem)/1.2 var(--font-poppins), system-ui, sans-serif;
+  font: 700 clamp(1.7rem, 3.8vw, 3rem)/1.2 var(--font-poppins), system-ui, sans-serif;
   letter-spacing: -0.01em;
   color: transparent;
   -webkit-text-stroke: 1px var(--accent);
@@ -900,7 +905,7 @@ section[id],
 .hero-art {
   position: relative;
   width: 100%;
-  max-width: 540px;
+  max-width: 620px;
   margin: 0;
   animation: art-in 1.6s var(--ease) 0.2s both;
 }
@@ -1223,6 +1228,19 @@ a.stat:hover {
   width: 18px;
   height: 1px;
   background: currentColor;
+}
+
+.degree-focus {
+  font: 500 1rem/1.5 var(--font-mono), ui-monospace, monospace;
+  color: var(--ink);
+}
+
+.degree-focus-label {
+  margin-right: 6px;
+  padding: 2px 8px;
+  border: 1px solid color-mix(in srgb, var(--accent) 45%, transparent);
+  border-radius: 6px;
+  color: var(--accent);
 }
 
 .degree-text {

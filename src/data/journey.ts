@@ -135,7 +135,7 @@ export const journeyYears: JourneyYear[] = [
     breakdown: "3,330 commits · 570 pull requests · 86 reviews · 4,353 private",
     publicReposCreated: 7,
     context: [
-      "Final year of BSc; Software Developer at Virtu-Tech from January.",
+      "Third year of BSc; Software Developer at Virtu-Tech from January.",
       "COS301 capstone: The Republic.",
       "Tutored Grade 12 IT at Axiom (Aug–Oct).",
       "MathWorks MATLAB and Machine Learning certificates (May).",
@@ -157,7 +157,7 @@ export const journeyYears: JourneyYear[] = [
     publicReposCreated: 6,
     context: [
       "Co-founded SmartKing Agriculture, an AgriTech startup, and became its sole developer.",
-      "Virtu-Tech until June; graduated BSc Computer Science.",
+      "Finished BSc Computer Science and wrapped up Virtu-Tech in June.",
       "FNB App Academy Full Stack Development (July).",
       "Joined Map2Tech in October.",
       "NASA Space Apps: CO-ORDINATE (October).",
