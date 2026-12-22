@@ -1,11 +1,10 @@
-import { about, education, honoursModules, certifications } from "@/data";
+import { about, education, honoursModules, certifications, CERTIFICATIONS_URL } from "@/data";
 import SectionHead from "@/components/ui/SectionHead";
 import Reveal from "@/components/ui/Reveal";
 import TextLinks from "@/components/ui/TextLinks";
 
 export default function About() {
   const [hons, bsc] = education;
-  const recognition = certifications.filter((c) => !c.minor);
 
   return (
     <section id="about" className="section" aria-labelledby="about-title">
@@ -53,9 +52,21 @@ export default function About() {
             </Reveal>
 
             <Reveal>
-              <h3 className="col-title">Recognition</h3>
+              <div className="col-head">
+                <h3 className="col-title">Recognition</h3>
+                <a
+                  className="col-link"
+                  href={CERTIFICATIONS_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="All certificates on LinkedIn (opens in a new tab)"
+                  title="All certificates on LinkedIn"
+                >
+                  <i className="bx bx-right-top-arrow-circle" aria-hidden="true" />
+                </a>
+              </div>
               <ul className="ledger is-tight">
-                {recognition.map((cert) => (
+                {certifications.map((cert) => (
                   <li key={`${cert.date}-${cert.name}`}>
                     <span className="ledger-key">{cert.date.slice(0, 4)}</span>
                     <span>

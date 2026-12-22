@@ -71,8 +71,6 @@ export interface Certification {
   name: string;
   issuer: string;
   note?: string;
-  /** Kept for the CV and structured data, left off the home page. */
-  minor?: boolean;
 }
 
 export interface Project {
