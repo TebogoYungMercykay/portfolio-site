@@ -7,8 +7,10 @@ export default function StepPath({ index, name }: { index: string; name: string 
         Step {index}: {name}
       </span>
       <span aria-hidden="true">
-        <span className="path-prompt">~/home$</span> cd <span className="path-step">{index}-</span>
-        {slug}
+        <span className="path-prompt">~/home$</span> cd{" "}
+        <span className="path-step">
+          {index}-{slug}
+        </span>
       </span>
     </p>
   );
