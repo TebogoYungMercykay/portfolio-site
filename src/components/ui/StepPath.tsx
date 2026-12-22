@@ -1,4 +1,4 @@
-/** A numbered step written as a path from root, like a folder: /home/01-about. */
+/** A numbered step written as a shell prompt, like the lab pages: ~/home$ cd 02/experience */
 export default function StepPath({ index, name }: { index: string; name: string }) {
   const slug = name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
   return (
@@ -7,9 +7,8 @@ export default function StepPath({ index, name }: { index: string; name: string 
         Step {index}: {name}
       </span>
       <span aria-hidden="true">
-        <span className="path-root">/home/</span>
-        <span className="index">{index}</span>
-        <span className="path-name">-{slug}</span>
+        <span className="path-prompt">~/home$</span> cd <span className="path-step">{index}/</span>
+        {slug}
       </span>
     </p>
   );
