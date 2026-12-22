@@ -26,7 +26,7 @@ export function monthShort(ym: string): string {
 }
 
 export const experienceLede =
-  "Full-stack work from 2023 onwards: a startup I co-founded, product teams, client sites and teaching.";
+  "Full-stack work from 2023 onwards: a startup I co-founded, product teams and teaching.";
 
 export const experience: Role[] = [
   {
@@ -84,27 +84,6 @@ export const experience: Role[] = [
       "Replaced CDN scripts with a Django Vite build for bundled JavaScript and Tailwind.",
     ],
     stack: ["Django", "HTMX", "Tailwind CSS", "Vite", "PostgreSQL", "OpenAI API", "Google AI", "SSE"],
-  },
-  {
-    id: "freelance",
-    company: "Freelance",
-    title: "Web Developer",
-    start: "2025-08",
-    end: "2025-08",
-    dateLabel: "Aug 2025",
-    kind: "freelance",
-    summary: "Client websites, owned end to end: design, build, hosting and SEO.",
-    bullets: [],
-    stack: [],
-    children: [
-      {
-        name: "Maximum Notion",
-        dateLabel: "Aug 2025",
-        text: "Rebuilt a security services company's WordPress site in Next.js and moved hosting and DNS across with zero downtime.",
-        stack: ["Next.js", "TypeScript", "Tailwind CSS"],
-        href: "https://www.maximumnotion.co.za",
-      },
-    ],
   },
   {
     id: "virtu-tech",

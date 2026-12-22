@@ -157,7 +157,6 @@ export const journeyYears: JourneyYear[] = [
     context: [
       "Virtu-Tech until June; graduated BSc Computer Science.",
       "FNB App Academy Full Stack Development (July).",
-      "First freelance client: Maximum Notion, WordPress to Next.js (August).",
       "Joined Map2Tech in October.",
       "NASA Space Apps: CO-ORDINATE (October).",
       "Co-founded SmartKing Agriculture, an AgriTech startup, as its sole developer.",

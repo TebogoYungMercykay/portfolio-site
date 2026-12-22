@@ -131,7 +131,6 @@ export const PAGE_SEO = {
       "TreeTutor binary search tree tutor",
       "insider threat detection research",
       "SmartKing Agriculture co-founder",
-      "Maximum Notion website developer",
     ],
   },
   journey: {
@@ -228,7 +227,7 @@ export const STRUCTURED_DATA = {
     {
       question: "What has Sello Selepe built?",
       answer:
-        "Highlights include TreeTutor (an educational app that teaches binary search trees), The Republic (a civic engagement platform), insider threat detection research, SmartKing Agriculture (a farm decision-support startup Sello co-founded and is the sole developer of), a client website for Maximum Notion, a compiler written from scratch, network protocol implementations in C++ and a FastAPI backend service.",
+        "Highlights include TreeTutor (an educational app that teaches binary search trees), The Republic (a civic engagement platform), insider threat detection research, SmartKing Agriculture (a farm decision-support startup Sello co-founded and is the sole developer of), a compiler written from scratch, network protocol implementations in C++ and a FastAPI backend service.",
     },
     {
       question: "Where is Sello Selepe based?",
