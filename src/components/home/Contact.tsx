@@ -14,7 +14,7 @@ export default function Contact() {
             index="05"
             eyebrow="Contact"
             title="Let's talk"
-            lede="Open to collaboration, freelance projects and a good conversation about software. The form goes straight to my inbox."
+            lede="Open to collaboration, freelance projects and a good conversation about software."
           />
         </Reveal>
         <div className="contact-grid">
