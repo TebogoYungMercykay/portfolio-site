@@ -119,6 +119,7 @@ export const experience: Role[] = [
     id: "up-lab",
     company: "University of Pretoria",
     title: "Computer Laboratory Technician",
+    location: "Mamelodi, Pretoria",
     start: "2023-02",
     end: "2024-02",
     dateLabel: "Feb 2023 – Feb 2024",

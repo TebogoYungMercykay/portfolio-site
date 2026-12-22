@@ -275,6 +275,12 @@ section[id],
   max-width: 880px;
 }
 
+/* Projects' one-line intro: let it run the full width on larger screens. */
+#projects .section-head,
+#projects .section-head .lede {
+  max-width: none;
+}
+
 
 .eyebrow {
   font-size: 1rem;
