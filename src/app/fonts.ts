@@ -1,5 +1,4 @@
 import localFont from "next/font/local";
-import { JetBrains_Mono } from "next/font/google";
 
 export const poppins = localFont({
   src: [
@@ -23,10 +22,12 @@ export const montserrat = localFont({
   display: "swap",
 });
 
-/** Downloaded at build time and self-hosted by next/font: no runtime CDN. */
-export const mono = JetBrains_Mono({
-  subsets: ["latin"],
-  weight: ["400", "500"],
+/** Self-hosted, like the others: builds need no network. */
+export const mono = localFont({
+  src: [
+    { path: "../../public/fonts/jetbrains-mono/JetBrainsMono-Regular.woff2", weight: "400", style: "normal" },
+    { path: "../../public/fonts/jetbrains-mono/JetBrainsMono-Medium.woff2", weight: "500", style: "normal" },
+  ],
   variable: "--font-mono",
   display: "swap",
 });

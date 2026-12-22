@@ -29,7 +29,7 @@ The look is quiet and a little cyber: a near-black ground, a cold steel-blue acc
 - **Framework:** Next.js (App Router, static export of both pages)
 - **Language:** TypeScript
 - **Styling:** Tailwind CSS and a token-based global stylesheet (`src/app/globals.css`)
-- **Fonts:** Poppins and Montserrat (self-hosted via `next/font/local`), JetBrains Mono (`next/font/google`, downloaded at build time)
+- **Fonts:** Poppins, Montserrat and JetBrains Mono, all self-hosted via `next/font/local` (builds need no network)
 - **Icons:** Boxicons
 - **Charts:** hand-written SVG, no chart library
 - **Deployment:** Vercel, Docker
