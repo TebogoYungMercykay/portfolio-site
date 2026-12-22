@@ -22,7 +22,7 @@ Two pages:
 - **`/`**: hero, about and Honours (with each module and its term), experience timeline, selected projects with pictures, a journey teaser and the contact form.
 - **`/journey`**: the career and tech stack year by year (2022 to 2026), with yearly and monthly GitHub contribution charts, committers.top rankings linked to their archived snapshots, and a technology-by-year matrix.
 
-The look is quiet and a little cyber: a near-black ground, a cold steel-blue accent, one warm accent used sparingly, terminal-style details (HUD corner brackets, a `~/contact $` prompt, mono labels) and original hero art drawn as inline SVG: a watchful owl in thin pencil-like lines seen through a night-vision scope, its eyes the brightest point, with the "Hi there, Hero..." greeting from the previous site. Clean section heads (eyebrow, mono tag, display heading, lede) follow the style of [TreeTutor](https://tebogoyungmercykay.github.io/cos750_final_exam/).
+The look is quiet and a little cyber: a near-black ground, a cold steel-blue accent, one warm accent used sparingly, terminal-style details (HUD corner brackets, a `~/contact $` prompt, mono labels) and original hero art drawn as inline SVG: a night-watch owl in thin pencil-like lines, perched on a circuit-trace branch inside a HUD frame, its eyes glowing blue as a scan line passes over, with the "Hi there, Hero..." greeting from the previous site. Clean section heads (eyebrow, mono tag, display heading, lede) follow the style of [TreeTutor](https://tebogoyungmercykay.github.io/cos750_final_exam/).
 
 ## Tech Stack
 
