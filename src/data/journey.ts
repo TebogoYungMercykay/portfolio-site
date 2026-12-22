@@ -9,12 +9,13 @@ const wayback = (timestamp: string, path: string) =>
   `https://web.archive.org/web/${timestamp}/https://committers.top${path}`;
 
 /** Yearly GitHub contribution calendar totals, including private contributions. */
-export const yearlyContributions = [
+/** `partial` labels a year that is still in progress, e.g. "to 22 Dec". */
+export const yearlyContributions: { year: number; count: number; partial?: string }[] = [
   { year: 2022, count: 341 },
   { year: 2023, count: 4195 },
   { year: 2024, count: 8359 },
   { year: 2025, count: 3000 },
-  { year: 2026, count: 4998, partial: "to 22 Dec" },
+  { year: 2026, count: 4998 },
 ];
 
 export const totalContributions = yearlyContributions.reduce((sum, y) => sum + y.count, 0);
@@ -150,16 +151,16 @@ export const journeyYears: JourneyYear[] = [
   },
   {
     year: 2025,
-    tag: "graduate · Map2Tech + SmartKing",
-    headline: "Shipping for clients, and a startup",
+    tag: "graduate · SmartKing + Map2Tech",
+    headline: "Co-founding an AgriTech startup, then shipping for clients",
     contributions: 3000,
     publicReposCreated: 6,
     context: [
+      "Co-founded SmartKing Agriculture, an AgriTech startup, and became its sole developer.",
       "Virtu-Tech until June; graduated BSc Computer Science.",
       "FNB App Academy Full Stack Development (July).",
       "Joined Map2Tech in October.",
       "NASA Space Apps: CO-ORDINATE (October).",
-      "Co-founded SmartKing Agriculture, an AgriTech startup, as its sole developer.",
     ],
     entered: ["HTMX", "Vite", "OpenAI API", "Google AI", "Server-Sent Events", "GoHighLevel automation", "LaTeX"],
     repos: [
@@ -174,7 +175,6 @@ export const journeyYears: JourneyYear[] = [
     tag: "Hons + SmartKing + CrystalForge",
     headline: "Honours, the platform and a full-time role",
     contributions: 4998,
-    partial: "to 22 Dec",
     breakdown: "4,794 private",
     publicReposCreated: 3,
     context: [
