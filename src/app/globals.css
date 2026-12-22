@@ -913,49 +913,42 @@ section[id],
   overflow: visible;
 }
 
-.ha-line {
-  fill: none;
-  stroke: var(--sketch);
-  stroke-width: 0.8;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-  opacity: 0.9;
+/* Hero art: thin pencil lines in the site tokens (see HeroArt.tsx). */
+.ha .ln { fill: none; stroke: var(--sketch); stroke-width: 0.9; stroke-linecap: round; stroke-linejoin: round; opacity: 0.9; }
+.ha .b { stroke-width: 1.25; opacity: 0.95; }
+.ha .s { stroke-width: 0.7; opacity: 0.5; }
+.ha .f { stroke-width: 0.6; opacity: 0.24; }
+.ha .ac { stroke: var(--accent); }
+.ha .fa { fill: var(--accent); fill-opacity: 0.07; }
+.ha .fg { fill: var(--ground); }
+.ha .eye { fill: var(--art-eye); opacity: 0.75; }
+.ha .halo { fill: var(--art-eye); opacity: 0.4; }
+.ha .dot { fill: var(--accent); }
+.ha .tx { font-family: var(--font-mono), ui-monospace, monospace; fill: var(--ink-3); letter-spacing: 0.04em; }
+.ha .tx.ink { fill: var(--ink-2); }
+.ha .tx.acc { fill: var(--accent); }
+.ha .pulse { animation: ha-pulse 3.6s ease-in-out infinite; }
+.ha .scan { animation: ha-scan 7s ease-in-out infinite alternate; }
+.ha .lid { transform-box: fill-box; transform-origin: center; animation: ha-lid 7s ease-in-out infinite; }
+
+@keyframes ha-pulse {
+  0%, 100% { opacity: 0.35; }
+  50% { opacity: 0.85; }
 }
 
-.ha-line-bold {
-  stroke-width: 1;
-  opacity: 0.95;
+@keyframes ha-scan {
+  from { transform: translateY(-170px); }
+  to { transform: translateY(170px); }
 }
 
-.ha-line-soft {
-  stroke-width: 0.6;
-  opacity: 0.6;
-}
-
-.ha-hatch path {
-  fill: none;
-  stroke: var(--sketch);
-  stroke-width: 0.5;
-  opacity: 0.35;
-}
-
-/* Soft, translucent light in the eye holes: no blink. */
-.ha-eyes path {
-  fill: var(--art-eye);
-  opacity: 0.55;
-  transition: opacity 0.6s var(--ease);
-}
-
-.ha-eye-glow path {
-  opacity: 0.45;
-}
-
-.hero-art:hover .ha-eyes path {
-  opacity: 0.8;
+@keyframes ha-lid {
+  0%, 92%, 100% { transform: scaleY(1); }
+  95% { transform: scaleY(0.08); }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .hero-art {
+  .hero-art,
+  .ha * {
     animation: none;
   }
 }
