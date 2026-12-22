@@ -315,7 +315,7 @@ section[id],
   filter: drop-shadow(0 0 4px var(--accent));
 }
 
-/* Numbered steps read as a shell prompt, styled like the lab pages' titles: ~/home$ cd 02-experience. */
+/* Numbered steps read as a shell prompt, styled like the lab pages' titles: ~/home$ 02-experience. */
 .eyebrow-path {
   font-family: var(--font-mono), ui-monospace, monospace;
   font-weight: 500;
